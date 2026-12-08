@@ -1,4 +1,4 @@
-# TEER Lab v0.2.0
+# TEER Lab v0.2.1
 
 Interactive 3D educational simulator for transcatheter edge-to-edge repair.
 
@@ -16,6 +16,9 @@ Open `index.html` in a modern browser. No installation, build, server or externa
 
 ## Test
 Run `node test.cjs`. This checks the JavaScript syntax and numerical model invariants, not anatomical or clinical accuracy.
+
+## v0.2.1
+- Added a collapsed reference menu for transseptal puncture, steering strategy, and MitraClip G4 clip selection. Each topic opens independently.
 
 ## v0.2.0
 - Fixed viewport layout: 3D or TEE above a persistent control panel; the main screen does not scroll.
