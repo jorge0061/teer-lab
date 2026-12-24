@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TEER Lab · 0.2.3</title>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TEER Lab · 0.2.4</title>
 <style>
 :root{color-scheme:dark;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#111315;color:#e8e9eb;--line:#303337;--muted:#95999f;--accent:#d6dfdd}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{height:100dvh;display:grid;grid-template-rows:56px minmax(0,1fr) 30px 264px;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));gap:0}button,select,input{font:inherit}button,select{color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;min-height:36px;padding:6px 12px;cursor:pointer}button:hover,select:hover{background:#282c30}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #c7d8d5;outline-offset:3px}button[aria-selected=true],button[aria-pressed=true]{background:#d6dfdd;color:#131817;border-color:#d6dfdd}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:17px;font-weight:600;letter-spacing:-.4px;margin:0}header small{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:8px}.header-actions,.segmented{display:flex;gap:4px}.segmented{padding:3px;background:#1c1f22;border-radius:6px}.segmented button{border:0;min-width:64px;min-height:30px;padding:4px 12px;font-size:14px}.quiet{border:0;color:var(--muted);font-size:14px;padding:4px 8px}.viewer{min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0a111b}.viewer-tools{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 10px;background:#181b1e;flex-shrink:0;height:46px}.viewer-tools select{font-size:14px;min-height:30px;padding:3px 8px;max-width:54%;background:#181b1e}.viewer-tools button{font-size:14px;min-height:30px;padding:3px 9px}.stage{position:relative;flex:1;min-height:0}.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#overlay{cursor:grab}.echoes{flex:1;min-height:0;display:flex}.echo{width:100%;min-height:0;display:flex;flex-direction:column}.echo>div{padding:10px 14px;font-size:14px;color:#aeb8c0!important}.echo small{float:right;color:var(--muted);font-size:12px}.echo canvas{width:100%;height:0;min-height:0;flex:1 1 0;display:block}.metrics{display:flex;align-items:center;justify-content:flex-end;gap:22px;color:var(--muted);font-size:12px;white-space:nowrap}.metrics b{font-weight:500;color:#c9cdd0;margin-left:5px}.console{border-top:1px solid var(--line);display:grid;grid-template-rows:46px minmax(0,1fr);min-height:0;padding-top:8px}.group-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.group-tabs button{border:0;border-radius:4px;color:var(--muted);font-size:14px;padding:6px}.group-tabs button[aria-selected=true]{background:#262b2d;color:#eef1f0}.controls{min-height:0;padding:14px 12px 8px;max-width:900px;width:100%;margin:0 auto;height:100%}.control-options{display:flex;gap:6px}.control-options button{flex:1;font-size:14px;min-height:36px;padding:5px 8px}.control-options button[aria-pressed=true]{background:transparent;color:#e8e9eb;border-color:#9ba9a5}.control-value{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 0}.control-value label{font-size:14px;color:var(--muted)}output{font-size:26px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.6px}input[type=range]{width:100%;height:40px;margin:8px 0;accent-color:#c6d5ce;cursor:ew-resize;touch-action:pan-x}.endpoints{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.grip-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.grip-buttons button{min-height:46px}.display-toggles{display:flex;gap:6px;margin-top:12px}.display-toggles button{flex:1;font-size:13px;padding:4px}.legacy,[hidden]{display:none!important}dialog{background:#1a1d20;color:#d8dcde;border:1px solid #454b50;border-radius:8px;max-width:500px;width:calc(100% - 32px);font-size:14px;line-height:1.7}dialog::backdrop{background:#0009}dialog h2{font-size:18px}dialog a{color:#c4d6d1}dialog button{float:right}#status{font-size:12px;color:var(--muted);margin:6px 0}.marker-mini{height:50px;max-width:300px}.marker-mini svg{width:100%;height:50px}
 @media(max-width:600px){body{padding-left:10px;padding-right:10px;grid-template-rows:52px minmax(0,1fr) 28px 266px}header small{display:none}header{gap:5px}.header-actions{gap:0}.segmented button{min-width:49px;padding:4px 9px}.group-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.group-tabs button{min-height:31px;padding:3px}.console{grid-template-rows:66px minmax(0,1fr);padding-top:4px}.controls{padding:10px 4px 0}.control-value{margin-top:10px}.metrics{justify-content:space-between;gap:5px;font-size:11px}.viewer-tools{padding:7px 8px}.control-options button{font-size:13px;padding:5px}.display-toggles{margin-top:6px}.display-toggles button{min-height:30px}#status{font-size:11px}}
@@ -19,10 +19,30 @@ body{grid-template-rows:56px minmax(0,1fr) 30px 284px 44px}
 #camera{max-width:63%;text-overflow:ellipsis}
 .axis-note{position:absolute;left:10px;top:7px;z-index:1;color:#c9d8e5;font-size:11px;pointer-events:none;background:#0a111bdc;padding:3px 6px;border-radius:4px}
 .axis-note small{margin-left:6px;color:#9eb4c7;font-size:inherit}
-.handle-controls{position:relative;isolation:isolate}.handle-controls::before{content:"";position:absolute;z-index:-1;top:11px;left:4px;right:4px;height:16px;border-radius:9px;background:#233542;border:1px solid #44637b}.handle-controls button{min-width:0;background:#15212b;color:#dce7f2;border:1px solid #405565;display:grid;justify-items:center;gap:1px;padding:2px 4px;line-height:1.1}.handle-controls button[aria-pressed=true]{background:#263d4b;border-color:#87bbce}.handle-controls svg{display:block;width:44px;height:23px;overflow:visible}.handle-controls .handle-mark{transform-box:fill-box;transform-origin:center;transition:transform .08s linear}.handle-controls+div .control-value{margin-top:8px}.handle-note{margin:4px 0 0;color:#b3c5d1;font-size:11px;line-height:1.2}@media(max-height:550px){.handle-controls svg{height:15px;width:34px}.handle-controls+div .control-value{margin-top:2px}.handle-note{display:none}}@media(prefers-reduced-motion:reduce){.handle-controls .handle-mark{transition:none}}
+.console{grid-template-rows:40px minmax(0,1fr);overflow:hidden}.group-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.controls{overflow:auto;overscroll-behavior:contain;max-width:1000px;padding:5px 8px 4px}
+.handle-deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.handle-card{min-width:0;background:#101a24;border:1px solid #334657;border-radius:7px;overflow:hidden}
+.handle-card:has(.device-hit[aria-pressed=true]){border-color:#719ab1}
+.handle-figure{height:86px;position:relative;margin:0;background:#11202c}
+.handle-figure svg{display:block;width:100%;height:59px;pointer-events:none}
+.handle-name,.handle-order{position:absolute;top:4px;z-index:1;pointer-events:none;font-size:11px;color:#a9bfce;letter-spacing:.04em}
+.handle-name{left:8px;font-size:13px;font-weight:700;color:#deedf8}.handle-order{right:8px}
+.device-hit{position:absolute;bottom:1px;height:66px;width:var(--hitWidth,16%);min-height:0;background:transparent;border:1px solid transparent;border-radius:5px;transform:translateX(-50%);padding:0 0 2px;display:grid;align-content:end;justify-content:center;font-size:12px;line-height:1;white-space:nowrap;color:#bcd0dd}
+.device-hit:hover,.device-hit[aria-pressed=true]{border-color:#789fb7;background:#2d5e782c;color:#effaff}
+.device-hit span{padding:3px;border-radius:3px;background:#10202bdf}
+.device-setting{padding:5px 9px 4px;border-top:1px solid #344c5e}
+.device-setting .control-value{margin:0}
+.device-setting input[type=range]{height:29px;margin:0;display:block}
+.device-setting output{font-size:18px}.device-setting .control-value label{font-size:13px;color:#dce8ef}
+.device-setting .endpoints{display:flex;font-size:11px;color:#adbdcb}
+.device-setting .device-help{color:#abbfcc;font-size:10px;margin:2px 0 0;line-height:1.25}
+.device-setting .push-comparison{margin:1px 0}
+@media(max-width:680px){body{grid-template-rows:52px minmax(0,1fr) 28px 298px 44px}.console{grid-template-rows:34px minmax(0,1fr)}.group-tabs button{font-size:12px}.controls{padding:4px 1px}.handle-deck{grid-template-columns:minmax(0,1fr);gap:4px}.handle-figure{height:75px}.handle-figure svg{height:52px}.device-hit{height:55px;font-size:11px}.device-setting{padding:3px 8px}.device-setting input[type=range]{height:26px}.device-setting .push-comparison small{display:none}}
+@media(max-height:550px){body{grid-template-rows:42px minmax(0,1fr) 24px 159px 44px}.console{grid-template-rows:31px minmax(0,1fr)}.handle-deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.handle-figure{height:63px}.handle-figure svg{height:44px}.device-hit{height:43px;font-size:10px}.device-setting{padding:3px 6px}.device-setting input[type=range]{height:22px}.device-setting .device-help{display:none}}
 .push-comparison{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0;color:#b3c5d1;font-size:11px}.push-comparison select{font-size:12px;min-height:25px;padding:2px 4px;background:#19232c}.push-comparison small{font-size:11px}@media(max-height:550px){.push-comparison{margin:0;gap:4px}.push-comparison select{min-height:21px}.push-comparison small{display:none}}
 </style>
-<header><h1>TEER Lab<small>0.2.3</small></h1><div class="segmented" role="tablist" aria-label="画像表示"><button id="show3d" role="tab" aria-selected="true">3D</button><button id="showtee" role="tab" aria-selected="false">TEE</button></div><div class="header-actions"><button class="quiet" id="reset">Reset</button><button class="quiet" id="info" aria-label="このモデルについて">?</button></div></header>
+<header><h1>TEER Lab<small>0.2.4</small></h1><div class="segmented" role="tablist" aria-label="画像表示"><button id="show3d" role="tab" aria-selected="true">3D</button><button id="showtee" role="tab" aria-selected="false">TEE</button></div><div class="header-actions"><button class="quiet" id="reset">Reset</button><button class="quiet" id="info" aria-label="このモデルについて">?</button></div></header>
 <main class="viewer"><div class="viewer-tools"><select id="camera" aria-label="3D視点"><optgroup label="患者の体軸"><option value="body-side">患者軸・側面（頭側が上）</option><option value="body-front">患者軸・正面（頭側が上）</option><option value="body-cranial">頭側から見る</option><option value="body-caudal">尾側から見る（CTの向き）</option></optgroup><optgroup label="弁の局所軸"><option value="3d">弁軸・斜め</option><option value="sur">Surgical</option><option value="ml">弁軸・ML側面</option><option value="ap">弁軸・AP側面</option></optgroup></select><select id="teeplane" aria-label="TEE断面" hidden><option value="0">Intercommissural</option><option value="1">LVOT / LAX</option></select><select id="phase" aria-label="手技モード"><option value="steer">Steering</option><option value="tsp">Transseptal</option></select><button id="track" hidden>断面追従 ON</button></div><div class="stage" id="stage"><canvas id="gl"></canvas><canvas id="overlay"></canvas><div class="axis-note" id="axis-note"></div></div><div class="echoes" id="echoes" hidden></div></main>
 <div class="metrics"><span>穿刺高<b id="height"></b></span><span>Trajectory<b id="tilt"></b></span><span>Orientation<b id="ori"></b></span></div>
 <div class="console"><nav class="group-tabs" id="groups" role="tablist" aria-label="操作カテゴリー"></nav><div class="controls" id="controls"></div></div>
@@ -45,6 +65,8 @@ body{grid-template-rows:56px minmax(0,1fr) 30px 284px 44px}
 <ol><li>Working height：SGCとSSの操作空間を確保し、Straddleを確認。</li><li>Position：標的の直上へ。Mを足す、SGC posterior torque、必要に応じたシステムの引き戻しが、文献に示された一例。</li><li>Trajectory：Intercommissural・LVOT両断面で、予定する把持点への軌道を確認。位置と角度は反復調整。</li><li>Orientation：DC rotationで局所coaptation lineに対しアームを垂直にする。</li><li>Depth：DCの進退で軌道に沿って調整し、左室進入後も位置・角度・回転を再確認。</li></ol>
 <h3>位置と軌道を区別する</h3><svg viewBox="0 0 340 125" role="img" aria-label="位置偏位と軌道偏位の違い"><g fill="none" stroke-linecap="round"><path d="M8 91H160M180 91H332" stroke="#c2988e" stroke-width="4"/><path d="M82 25V103M254 25V103" stroke="#82919f" stroke-dasharray="4 3"/><path d="M44 27V66M222 27L254 66" stroke="#81b4e9" stroke-width="5"/><path d="M44 66V91M254 66L275 91" stroke="#e4b783" stroke-dasharray="4 3" stroke-width="2"/></g><g fill="#87c9ac"><circle cx="82" cy="91" r="4"/><circle cx="254" cy="91" r="4"/></g><g fill="#dce5e4" font-size="11" text-anchor="middle"><text x="82" y="15">Position：平行移動</text><text x="254" y="15">Trajectory：角度修正</text></g></svg>
 <table><tr><th>問題</th><th>代表的な操作</th></tr><tr><td>軌道良好・標的より外側（Lateral）</td><td>System Pull</td></tr><tr><td>軌道良好・標的より内側（Medial）</td><td>System Push</td></tr><tr><td>Lateral / Medial dive</td><td>M/Lで角度補正を検討</td></tr><tr><td>Anterior / Posterior偏位</td><td>反対方向のSGC torqueを検討</td></tr><tr><td>Aorta hugger</td><td>SGC＋、必要に応じMとanterior torqueで補正</td></tr><tr><td>Height不足</td><td>Posterior torque＋Aを検討。外側へ移動した場合はMで位置を再調整</td></tr><tr><td>Height過剰</td><td>Mを緩め、Anterior torque＋Pで調整する方法を検討</td></tr><tr><td>Orientation不良</td><td>DC rotation、位置を再確認</td></tr></table>
+<h3>手元の模式図</h3><p>SGCとCDSを近位側から見た模式図。ノブをタップすると、その機器の直下にスライダーが表示されます。SGC本体の時計回りは後方、反時計回りは前方。DCは手元回転を表示し、先端への1対1の伝達は再現しません。A/P・±・アームは符号付き目盛りで、未照合の回転向きは描いていません。寸法・配置や回転量は実機の複製ではありません。</p>
+<p class="note"><a href="https://manuals.eifu.abbott/content/dam/av/manuals-eifu/vascular/EL2123342.pdf#page=13" target="_blank" rel="noopener">Abbott IFU：ハンドル部品</a> ・ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11588182/" target="_blank" rel="noopener">Chhatriwallaら：SGCの回転とCDSの操作</a> ・ <a href="https://mmcts.org/tutorial/593" target="_blank" rel="noopener">MMCTS：M側への回転の記載</a></p>
 <h3>Knobologyの副次作用</h3><p>標準配置ではMを加えるとMedialかつAnteriorへ、AはAnterior・Lateral・上方、PはPosterior・Medial・下方へ変位し得る。System push/pullは主にML方向の位置調整、M/Lは主に軌道の調整に用いる。操作ごとの変位は穿刺点・ノブ設定・心房形状に依存するため、TEEと透視で確認しながら補正する。</p>
 <p class="note">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11588182/" target="_blank" rel="noopener noreferrer">Advanced Steering Maneuvers (2022)</a>。シミュレーターの運動学と実機の動きが完全に一致するとは限らない。</p></details>
 <details><summary>MitraClip G4のクリップサイズ選択</summary>
@@ -92,16 +114,7 @@ const camPresets={
  'body-caudal':{r:M(Right,-1),u:Anterior,d:M(Head,-1),note:'尾側から｜左が患者右、上が前'}
 };
 const defs=[['Transseptal puncture',[['si','Inferior − / Superior +',-16,16,4,' mm'],['p','Anterior − / Posterior +',-12,12,4,' mm']]],['SGC handle',[['plus','Minus / Plus',-21,22,0,' au'],['torque','Anterior / Posterior torque',-65,65,0,'°'],['push','System Pull / Push',-6,6,0,' mm']]],['Steerable Sleeve',[['m','L / M knob',-35,35,0,' au'],['ap','A / P knob',-35,35,0,' au'],['str','Straddle',-6,6,0,' mm']]],['DC / Clip',[['advance','DC Pull / Push',5,40,15,' mm'],['rot','DC rotation',-180,180,0,'°'],['open','Arm angle',0,240,120,'°']]],['TEE / Display',[['ml','Intercommissural offset',-18,18,0,' mm'],['apoff','LVOT offset',-18,18,0,' mm'],['opacity','IAS opacity',10,100,65,'%']]]];
-// Motions here are UI cues for the selected control, not distal device kinematics.
-function handleCue(id,value,min,max){
- const n=Math.max(-1,Math.min(1,(value-(min+max)/2)/((max-min)/2)));
- if(id==='push'||id==='advance'||id==='str')return {kind:'slide',value:n*8};
- if(id==='open')return {kind:'arms',value:value/2};
- if(id==='torque'||id==='rot')return {kind:'turn',value};
- return {kind:'turn',value:n*85};
-}
 const defaults=()=>({...Object.fromEntries(defs.flatMap(([n,ds])=>ds.map(([id,l,a,b,v])=>[id,v]))),pushPath:'ml'});
-// Qualitative comparison only. AP slope is illustrative, not a fitted device or patient response.
 const pushPaths={ml:0,anterior:-25,posterior:25};
 function systemSlide(s){
  const a=R(pushPaths[s.pushPath]??0);
@@ -117,44 +130,186 @@ const $=id=>document.getElementById(id),oc=$('overlay'),gc=$('gl'),ctx=oc.getCon
 let activeGroup=1, activeParameter={}, imageMode='3d', teeIndex=0;
 const groupNames=['穿刺','SGC','Sleeve','DC / Clip','表示','Gripper'];
 const shortNames={si:'穿刺高',p:'前後位置',plus:'Plus / Minus',torque:'Torque',push:'Push / Pull',m:'M / L',ap:'A / P',str:'Straddle',advance:'Push / Pull',rot:'Rotation',open:'開閉',ml:'IC offset',apoff:'LVOT offset',opacity:'IAS透過度'};
-function makeHandleIcon(id){
- const kind=handleCue(id,0,0,1).kind;
- const shape=kind==='slide'?'<path d="M3 12h44M3 12l4-3m-4 3 4 3m40-3-4-3m4 3-4 3" fill="none" stroke="#9bc3db"/><rect class="handle-mark" x="19" y="7" width="12" height="10" rx="3" fill="#a2deee"/>':kind==='arms'?'<path d="M25 21V12" stroke="#9bc3db" stroke-width="2"/><path class="handle-arm-a" d="M25 12V4" stroke="#f4ce83" stroke-width="3" stroke-linecap="round"/><path class="handle-arm-b" d="M25 12V4" stroke="#f4ce83" stroke-width="3" stroke-linecap="round"/>':'<rect x="6" y="9" width="38" height="7" rx="3.5" fill="#3b657c"/><circle cx="25" cy="12" r="10" fill="#25495e" stroke="#a2c8db"/><g class="handle-dial"><path d="M25 4v5" stroke="#b7edfb" stroke-width="2.5" stroke-linecap="round"/></g>';
- return '<svg viewBox="0 0 50 24" aria-hidden="true" focusable="false">'+shape+'</svg>';
+const handleSchema={
+ sgc:{title:'SGC',caption:'',initial:'plus',parts:[
+  ['torque','本体回転',16,1],['plus','＋／−',40,1],['push','押す／引く',65,1],['torque','軸を見る',89,1]]},
+ cds:{title:'CDS',caption:'DC ＋ スリーブ',initial:'m',parts:[
+  ['rot','DC回転',8.5,3],['advance','DC移動',25,3],['open','アーム',41.5,3],['ap','A／P',58,2],['m','M／L',74.5,2],['str','Sleeve移動',91,2]]}
+};
+const handleText={
+ plus:['−：伸ばす','＋：曲げる','＋／−で屈曲を表示。実機の回転向きは未照合。'],
+ torque:['反時計：前方','時計：後方','回転は術者側から先端方向を見た向き。'],
+ push:['Pull：手元側','Push：先端側','SGCとCDSを一緒に前後移動。'],
+ m:['L側','M側','M側は時計回りとして表示。回転量は模式。'],
+ ap:['A側','P側','A／Pの方向を表示。実機の回転向きは未照合。'],
+ str:['手元側','先端側','スリーブを軸方向に移動。'],
+ advance:['手元側','先端側','DCをスリーブに対して移動。'],
+ rot:['反時計回り','時計回り','術者側から見た手元回転。先端への伝達は模式。'],
+ open:['閉じる','開く／反転','アーム角の変化を表示。実機の回転向きは未照合。']
+};
+let deviceSlots={};
+const displayedGroups=[[0,'穿刺'],[1,'手元操作'],[4,'表示'],[5,'Gripper']];
+const activeHandle=()=>activeGroup>=1&&activeGroup<=3;
+const svgPoints=ps=>ps.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');
+const material={
+ guide:['#24435a','#4e768d','#99bbca'],
+ sleeve:['#235968','#49a2a6','#b3e7da'],
+ dc:['#415064','#879caf','#d8e4ed'],
+ dial:['#355469','#6297af','#c9ecf5']
+};
+function drawGuide3D(state,selected){
+ const rollAngle=R(state.torque),shift=state.push*1.3;
+ const orient=([x,y,z])=>[x+shift,y*Math.cos(rollAngle)-z*Math.sin(rollAngle),y*Math.sin(rollAngle)+z*Math.cos(rollAngle)];
+ const mesh=[];
+ const pushFace=(p,color)=>mesh.push({p:p.map(orient),color});
+ function cylinder(a,b,r0,r1,color,n=18,cap=true){
+  const t=N(S(b,a)),u=N(C(t,Math.abs(t[2])>.8?[0,1,0]:[0,0,1])),v=C(t,u);
+  const ring=(c,r,k)=>A(c,A(M(u,r*Math.cos(k*2*PI/n)),M(v,r*Math.sin(k*2*PI/n))));
+  for(let j=0;j<n;j++){
+   const p=ring(a,r0,j),q=ring(a,r0,j+1),r=ring(b,r1,j+1),s=ring(b,r1,j);
+   pushFace([p,q,r,s],color);
+   if(cap){pushFace([a,q,p],color);pushFace([b,s,r],color)}
+  }
+ }
+ // Three-dimensional primitives for a guide, hemostasis valve, flex knob,
+ // and off-center flush port. Every part rotates about the common shaft.
+ cylinder([-143,0,0],[-126,0,0],8,8,[108,151,174]);
+ cylinder([-126,0,0],[-112,0,0],8,11,[92,123,146]);
+ cylinder([-112,0,0],[-27,0,0],11,11,[76,120,150]);
+ cylinder([-27,0,0],[-13,0,0],11,15,[80,118,141]);
+ const knob=selected==='plus'?[173,139,75]:[100,156,179];
+ cylinder([-13,0,0],[4,0,0],15,15,knob,22);
+ for(let i=0;i<14;i++){
+  const a=2*PI*i/14,y=15*Math.cos(a),z=15*Math.sin(a);
+  cylinder([-10,y,z],[2,y,z],.8,.8,[141,182,194],5,false);
+ }
+ cylinder([4,0,0],[24,0,0],15,7,[73,112,139]);
+ cylinder([24,0,0],[106,0,0],7,4,[72,116,144]);
+ cylinder([106,0,0],[139,0,0],2.5,2,[169,193,205]);
+ cylinder([-75,0,-8],[-70,0,-17],5,4,[98,145,161]);
+ cylinder([-70,0,-17],[-80,0,-24],3.7,3.7,[136,179,191]);
+ cylinder([-80,0,-24],[-91,0,-24],4.3,4.3,[239,194,119]);
+ // Alignment stripe on the proximal valve and body remains part of the guide.
+ pushFace([[-123,-2,-8],[-123,2,-8],[-114,2,-10],[-114,-2,-10]],[239,194,119]);
+ pushFace([[-108,-1.2,-11.1],[-108,1.2,-11.1],[-32,1.2,-11.1],[-32,-1.2,-11.1]],[172,217,224]);
+ function paint(r,u,d,x0,y0,sc){
+  const project=p=>[x0+sc*D(p,r),y0+sc*D(p,u)];
+  const light=N(A(M(d,.92),M(u,-.42)));
+  return mesh.map(f=>{
+   const n=N(C(S(f.p[1],f.p[0]),S(f.p[2],f.p[0]))),h=.5+.5*Math.abs(D(n,light));
+   const depth=f.p.reduce((a,p)=>a+D(p,d),0)/f.p.length;
+   return {depth,path:'<polygon points="'+svgPoints(f.p.map(project))+'" fill="rgb('+f.color.map(c=>Math.round(c*h)).join(',')+')"/>'};
+  }).sort((a,b)=>a.depth-b.depth).map(f=>f.path).join('');
+ }
+ const a=R(26),e=R(9);
+ const side=paint([Math.cos(a),Math.sin(a),0],[Math.sin(a)*Math.sin(e),-Math.cos(a)*Math.sin(e),Math.cos(e)],[-Math.sin(a)*Math.cos(e),Math.cos(a)*Math.cos(e),Math.sin(e)],136,36,.90);
+ const axial=paint([0,1,0],[0,0,1],[-1,0,0],321,34,.82);
+ const setting=136+state.plus*.48+shift*.8;
+ return '<path d="M281 12V57" stroke="#496175" stroke-dasharray="2 3"/><circle cx="321" cy="34" r="23" fill="#0b1722" stroke="#597d94" stroke-width=".8"/>'+side+axial+
+ '<path d="M123 59h27" stroke="#4d6272"/><circle cx="'+setting+'" cy="59" r="2.3" fill="#fed696"/>'+
+ '<text x="321" y="10" fill="#c9dfed" text-anchor="middle" font-size="9">近位から</text>';
+}
+
+function handScene(kind,state,selected){
+ if(kind==='sgc')return drawGuide3D(state,selected);
+ // A near-proximal-oblique view: x increases toward the catheter tip. A
+ // positive azimuth advances clockwise on the proximal cross section.
+ const W=360,Y=34,body=state.push*1.5,dc=body+(state.advance-15)*.18,ss=body+state.str*.95;
+ const shape=(x,y,r,a)=>[x+.47*r*Math.cos(a),y+r*Math.sin(a)];
+ const pick=(x,label,c='#c3d7e6')=>'<text x="'+x+'" y="11" fill="'+c+'" text-anchor="middle" font-size="8">'+label+'</text>';
+ const shaft=(a,b,y=Y,c='#8fb8c7')=>'<path d="M'+a+' '+y+'H'+b+'" stroke="'+c+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ const tube=(x,l,r,p,phase=0,addMark=true,y=Y,hot=false)=>{
+  const by=material[p],key=R(phase)-PI/2;
+  const phases=Array.from({length:13},(_,i)=>-PI/2+i*PI/12);
+  let html='';
+  for(let j=0;j<12;j++){
+   const a=phases[j],b=phases[j+1],f=Math.sin(PI*(j+.5)/12);
+   const q=[shape(x,y,r,a),shape(x+l,y,r,a),shape(x+l,y,r,b),shape(x,y,r,b)];
+   html+='<polygon points="'+svgPoints(q)+'" fill="'+(f>.68?by[1]:by[0])+'" opacity="'+(.72+.28*f).toFixed(2)+'"/>';
+  }
+  html+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(.47*r)+'" ry="'+r+'" fill="'+by[0]+'" stroke="'+(hot?'#f4cf83':by[2])+'" stroke-width="1"/>';
+  if(addMark){
+   const a=shape(x,y,r*.42,key),b=shape(x,y,r*.91,key),z=shape(x+l,y,r*.91,key);
+   html+='<polyline points="'+svgPoints([a,b,z])+'" fill="none" stroke="'+(hot?'#ffd484':by[2])+'" stroke-width="1.6" stroke-linecap="round"/>';
+  }
+  return html;
+ };
+ const swing=(x,r,phase,confirmed,p)=>{
+  // On unverified dials, show a signed index alongside the fixed face;
+  // don't animate a real-world CW/CCW claim.
+  const moving=confirmed?phase:0;
+  return tube(x,12,r,'dial',moving,true,Y,p===selected)
+    +(!confirmed?'<rect x="'+(x-8)+'" y="55" width="28" height="2" rx="1" fill="#3d5263"/><circle cx="'+(x+6+Math.max(-12,Math.min(12,phase*.27)))+'" cy="56" r="2.6" fill="'+(p===selected?'#ffd484':'#a8deec')+'"/>':'');
+ };
+ let html='<defs><linearGradient id="floor-'+kind+'" x2="0" y2="1"><stop stop-color="#244054"/><stop offset="1" stop-color="#122432"/></linearGradient></defs><ellipse cx="180" cy="46" rx="171" ry="12" fill="#09131c" opacity=".66"/>';
+  html+=shaft(11+dc,349+ss,Y,'#a9ccc5');
+  html+=tube(241+ss,59,10,'sleeve',0,false,Y,selected==='str');
+  html+=tube(29+dc,121,12,'dc',state.rot,true,Y,selected==='rot');
+  html+=tube(55+dc,29,8,'dc',state.rot,false,Y,selected==='advance');
+  html+=swing(143+dc,14,(state.open-120)*.22,false,'open');
+  html+=swing(200+ss,15,state.ap*1.2,false,'ap');
+  html+=swing(262+ss,16,state.m*1.6,true,'m');
+  html+=pick(204+ss,'A  P')+pick(266+ss,'L  M');
+  const angle=R(state.open/2),roll=R(state.rot),cx=334+dc;
+  const arms=[-1,1].map(sign=>[cx+12*Math.cos(angle),Y+sign*12*Math.sin(angle)*Math.cos(roll)]);
+  html+='<path d="M'+arms[0].join(' ')+'L'+cx+' '+Y+'L'+arms[1].join(' ')+'" fill="none" stroke="#ffd385" stroke-width="2.5" stroke-linecap="round"/>';
+ return html;
+}
+function renderDevices(box,selected){
+ const deck=document.createElement('div');deck.className='handle-deck';
+ for(const [kind,device] of Object.entries(handleSchema)){
+  const card=document.createElement('section');card.className='handle-card';card.setAttribute('aria-label',device.title+' 手元の3D模式図');
+  card.innerHTML='<div class="handle-figure"><span class="handle-name">'+device.title+'</span><span class="handle-order">'+device.caption+'</span><svg id="device-'+kind+'" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="device-setting" data-device-setting="'+kind+'" hidden></div>';
+  const figure=card.firstElementChild;
+  for(const [id,caption,x,group] of device.parts){
+   const b=document.createElement('button');b.type='button';b.className='device-hit';b.dataset.handle=id;b.dataset.handlePosition=x;b.style.left=x+'%';b.style.setProperty('--hitWidth',kind==='sgc'?'24%':'16.4%');b.setAttribute('aria-label',device.title+' '+caption);b.setAttribute('aria-pressed',String(id===selected));b.innerHTML='<span>'+caption+'</span>';
+   b.onclick=()=>{activeGroup=group;activeParameter[group]=id;renderControls();draw();const hit=document.querySelector('[data-handle-position="'+x+'"][data-handle="'+id+'"]');hit?.focus({preventScroll:true});const slot=deviceSlots[kind];if(slot&&slot.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom)box.scrollTop+=slot.getBoundingClientRect().bottom-box.getBoundingClientRect().bottom+4};
+   figure.append(b);
+  }
+  figure.addEventListener('click',e=>{if(!e.target.closest('button')&&!device.parts.some(p=>p[0]===selected))figure.querySelector('[data-handle="'+device.initial+'"]').click()});
+  deck.append(card);deviceSlots[kind]=card.lastElementChild;
+ }
+ box.append(deck);
+ return deviceSlots[handleSchema.sgc.parts.some(p=>p[0]===selected)?'sgc':'cds'];
 }
 function updateHandleIndicators(){
- for(const b of document.querySelectorAll('#controls [data-handle]')){
-  const id=b.dataset.handle, [, ,min,max]=defs[activeGroup][1].find(d=>d[0]===id);
-  const cue=handleCue(id,s[id],min,max);
-  if(cue.kind==='slide')b.querySelector('.handle-mark').setAttribute('transform','translate('+cue.value+' 0)');
-  if(cue.kind==='turn')b.querySelector('.handle-dial').setAttribute('transform','rotate('+cue.value+' 25 12)');
-  if(cue.kind==='arms'){
-   b.querySelector('.handle-arm-a').setAttribute('transform','rotate('+(-cue.value)+' 25 12)');
-   b.querySelector('.handle-arm-b').setAttribute('transform','rotate('+cue.value+' 25 12)');
-  }
+ const sel=activeHandle()?(activeParameter[activeGroup]||defs[activeGroup][1][0][0]):null;
+ for(const k of Object.keys(handleSchema)){
+  const svg=$('device-'+k);if(!svg)continue;
+  const key=[sel,s.push,s.torque,s.plus,s.advance,s.str,s.rot,s.open,s.m,s.ap].join(':');
+  if(svg.dataset.drawn!==key){svg.innerHTML=handScene(k,s,sel);svg.dataset.drawn=key}
  }
 }
 function renderControls(){
- $('groups').innerHTML='';groupNames.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.setAttribute('role','tab');b.setAttribute('aria-selected',i===activeGroup);b.onclick=()=>{activeGroup=i;renderControls();draw()};$('groups').append(b)});
- const box=$('controls');box.innerHTML='';inputs={};
+ $('groups').innerHTML='';displayedGroups.forEach(([i,name])=>{const b=document.createElement('button');b.textContent=name;b.setAttribute('role','tab');b.setAttribute('aria-selected',i===1?activeHandle():i===activeGroup);b.onclick=()=>{if(i!==1||!activeHandle())activeGroup=i;renderControls();draw()};$('groups').append(b)});
+ const box=$('controls');box.innerHTML='';inputs={};deviceSlots={};
  if(activeGroup===5){box.innerHTML='<div class="grip-buttons"><button id="g1"></button><button id="g2"></button><button id="up">Both up</button><button id="down">Both down</button></div><p id="status"></p>';for(const [id,fn] of [['g1',()=>gr[0]=!gr[0]],['g2',()=>gr[1]=!gr[1]],['up',()=>gr=[false,false]],['down',()=>gr=[true,true]]])if($(id))$(id).onclick=()=>{fn();draw()};draw();return;}
- const ds=defs[activeGroup][1],selected=activeParameter[activeGroup]||ds[0][0],opts=document.createElement('div');opts.className='control-options';
- const isHandle=activeGroup>=1&&activeGroup<=3;
- if(isHandle){opts.classList.add('handle-controls');opts.setAttribute('role','group');opts.setAttribute('aria-label',groupNames[activeGroup]+' ［手元操作の模式図］')}
- for(const [id] of ds){
-  const b=document.createElement('button');b.type='button';
-  if(isHandle){b.dataset.handle=id;b.innerHTML=makeHandleIcon(id);const label=document.createElement('span');label.textContent=shortNames[id];b.append(label)}else b.textContent=shortNames[id];
-  b.setAttribute('aria-pressed',id===selected);
-  b.onclick=()=>{activeParameter[activeGroup]=id;renderControls();draw();if(isHandle)document.querySelector('#controls [data-handle="'+id+'"]')?.focus({preventScroll:true})};
-  opts.append(b);
- }box.append(opts);updateHandleIndicators();
- const [id,label,min,max,,unit]=ds.find(d=>d[0]===selected);const row=document.createElement('div');row.innerHTML=`<div class="control-value"><label for="${id}">${label}</label><output for="${id}">${s[id]}${unit}</output></div><input id="${id}" type="range" min="${min}" max="${max}" value="${s[id]}"><div class="endpoints"><span>${min}${unit}</span><span>${max}${unit}</span></div>`;box.append(row);const i=row.querySelector('input'),o=row.querySelector('output');inputs[id]={i,o,unit};i.oninput=()=>{s[id]=+i.value;o.textContent=s[id]+unit;draw()};
+ const ds=defs[activeGroup][1],selected=activeParameter[activeGroup]||ds[0][0];
+ const isHandle=activeHandle();
+ let target=box;
+ if(isHandle){target=renderDevices(box,selected);target.hidden=false}
+ else{
+  const opts=document.createElement('div');opts.className='control-options';
+  for(const [id] of ds){
+   const b=document.createElement('button');b.type='button';b.textContent=shortNames[id];
+   b.setAttribute('aria-pressed',id===selected);
+   b.onclick=()=>{activeParameter[activeGroup]=id;renderControls();draw()};opts.append(b);
+  }box.append(opts);
+ }
+ updateHandleIndicators();
+ const [id,label,min,max,,unit]=ds.find(d=>d[0]===selected),row=document.createElement('div');
+ const ends=isHandle?handleText[id].slice(0,2):[min+unit,max+unit];
+ row.innerHTML=`<div class="control-value"><label for="${id}">${label}</label><output for="${id}">${s[id]}${unit}</output></div><input id="${id}" type="range" min="${min}" max="${max}" value="${s[id]}"><div class="endpoints"><span>${ends[0]}</span><span>${ends[1]}</span></div>`;
+ target.append(row);
+ const i=row.querySelector('input'),o=row.querySelector('output');inputs[id]={i,o,unit};
+ i.oninput=()=>{s[id]=+i.value;o.textContent=s[id]+unit;draw()};
+ if(isHandle&&id!=='push'){const note=document.createElement('p');note.className='device-help';note.textContent=handleText[id][2];target.append(note)}
  if(id==='push'){
   const compare=document.createElement('div');compare.className='push-comparison';
   compare.innerHTML='<label for="push-path">先端の移動（比較）</label><select id="push-path"><option value="ml">内外側のみ</option><option value="anterior">Pushで前方成分</option><option value="posterior">Pushで後方成分</option></select><small>前後量は例示。高さ・たわみは未再現。</small>';
-  box.append(compare);
+  target.append(compare);
   const path=$('push-path');path.value=s.pushPath;path.onchange=()=>{s.pushPath=path.value;draw()};
- }else if(isHandle){const note=document.createElement('p');note.className='handle-note';note.textContent='手元操作の模式図。実機の配置・縮尺とは異なります。';box.append(note)}
+ }
  if(activeGroup===4){const tools=document.createElement('div');tools.className='display-toggles';for(const [name,read,toggle] of [['心房壁',()=>wall,()=>wall=!wall],['TEE面',()=>planesOn,()=>planesOn=!planesOn],['局所軸',()=>axes,()=>axes=!axes],['ラベル',()=>labels,()=>labels=!labels]]){const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',read());b.onclick=()=>{toggle();b.setAttribute('aria-pressed',read());draw()};tools.append(b)}box.append(tools)}
 }
 function syncViewer(){const tee=imageMode==='tee';$('stage').hidden=tee;$('echoes').hidden=!tee;$('camera').hidden=tee;$('teeplane').hidden=!tee;$('track').hidden=!tee;$('phase').hidden=tee;$('show3d').setAttribute('aria-selected',!tee);$('showtee').setAttribute('aria-selected',tee);draw()}
