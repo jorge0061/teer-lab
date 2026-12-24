@@ -192,7 +192,7 @@ new ResizeObserver(()=>{if(imageMode==='3d')draw()}).observe(oc);new ResizeObser
   const viewButtons=[...document.querySelectorAll('[data-anat-view]')];
   const partButtons=[...document.querySelectorAll('[data-anat-part]')];
   const views={
-    side:{title:'患者の右側から · 矢状方向の投影',project:([x,y,z])=>[-y,z],edges:['頭側','尾側','前（胸側）','後（背側）'],nudge:[[39,23],[-32,-17],[31,-19],[-35,17]]},
+    side:{title:'患者の左側から · 矢状方向の投影',project:([x,y,z])=>[-y,z],edges:['頭側','尾側','前（胸側）','後（背側）'],nudge:[[39,23],[-32,-17],[31,-19],[-35,17]]},
     front:{title:'患者の正面から · 冠状方向の投影',project:([x,y,z])=>[x,z],edges:['頭側','尾側','患者の右','患者の左'],nudge:[[21,24],[-23,-23],[-35,-5],[24,-27]]},
     axial:{title:'患者の足側から · CT表示と同じ左右',project:([x,y,z])=>[x,y],edges:['前（胸側）','後（背側）','患者の右','患者の左'],nudge:[[35,19],[0,-26],[-38,13],[30,-12]]}
   };
