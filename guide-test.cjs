@@ -96,7 +96,12 @@ for(const torque of [-35,0,35])for(const plus of [-21,0,22]){
 console.log('System insertion tests passed')
 `)
 
-eval(code+html.slice(html.indexOf('const alignmentExamples='),html.indexOf('function alignmentPanel'))+`
+eval(code+`
+const alignmentExamples=[
+ {p:4,torque:-21,plus:10,push:-5,m:4,ap:1,advance:15},
+ {p:8,torque:-39,plus:10,push:-3,m:1,ap:-6,advance:15},
+ {p:12,torque:-55,plus:6,push:-2,m:0,ap:-9,advance:16}
+];
 for(const ex of alignmentExamples){
  const q=kine({...defaults(),...ex}),t=q.dc.t,v=S(q.hub,mvEdge(.5))
  assert(G(Math.acos(-t[2]))<1)
@@ -104,11 +109,4 @@ for(const ex of alignmentExamples){
  assert(Math.abs(v[2]-8)<.5)
 }
 console.log('A2/P2 examples passed')
-`)
-eval(code+html.slice(html.indexOf('const alignmentExamples='),html.indexOf('function alignmentPanel'))+`
-for(const ex of comparisonExamples.flat()){
- const s={...defaults(),...ex},q=kine(s),v=S(q.hub,mvEdge(.5)),t=q.dc.t
- assert(Math.hypot(...A(v,M(t,-v[2]/t[2])))<1 && -t[2]>Math.cos(R(1)))
- assert(Math.hypot(...S(q.punct,fossa(4,s.p-(s.experiment===1?4:0))))<1e-7)
-}
 `)

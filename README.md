@@ -1,4 +1,4 @@
-# TEER Lab v0.8.1
+# TEER Lab v0.8.2
 
 Interactive 3D educational simulator for transcatheter edge-to-edge repair.
 
@@ -16,6 +16,9 @@ Open `index.html` in a modern browser. No installation, build, server or externa
 
 ## Test
 Run `node test.cjs`. This checks the JavaScript syntax and numerical model invariants, not anatomical or clinical accuracy.
+
+## v0.8.2
+- Removed development comparison and alignment presets from the UI. Anatomical labels default to off and can be enabled in 3D display settings. CT-informed model and source attribution remain.
 
 ## v0.8.1
 - CT-informed chambers, three sinuses of Valsalva, 3D and sectional views, SGC/CDS controls, and CT comparison. Keep ct.js and walls.js alongside index.html.

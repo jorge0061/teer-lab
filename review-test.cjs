@@ -16,8 +16,8 @@ for(const u of [.12,.25,.5,.75,.88]){
  assert(armError({hub,dc,armAxis:[x,y,0]})>89.999)
 }
 let count=0,s,geo,mode,track=true
-for(const experiment of [0,1,2])for(const si of [-16,4,16])for(const p of [-12,4,12])for(const torque of [-65,0,65])for(const push of [-6,6])for(const plus of [-21,22]){
- s={...base,experiment,si,p,torque,push,plus};geo=kine(s)
+for(const si of [-16,4,16])for(const p of [-12,4,12])for(const torque of [-65,0,65])for(const push of [-6,6])for(const plus of [-21,22]){
+ s={...base,si,p,torque,push,plus};geo=kine(s)
  const err=armError(geo)
  assert(err===null||err>=0&&err<=90)
  for(mode of ['tsp','steer'])for(const plane of getPlanes()){
