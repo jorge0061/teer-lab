@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TEER Lab · 0.2.1</title>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TEER Lab · 0.8.1</title>
 <style>
 :root{color-scheme:dark;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#111315;color:#e8e9eb;--line:#303337;--muted:#95999f;--accent:#d6dfdd}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{height:100dvh;display:grid;grid-template-rows:56px minmax(0,1fr) 30px 264px;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));gap:0}button,select,input{font:inherit}button,select{color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;min-height:36px;padding:6px 12px;cursor:pointer}button:hover,select:hover{background:#282c30}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #c7d8d5;outline-offset:3px}button[aria-selected=true],button[aria-pressed=true]{background:#d6dfdd;color:#131817;border-color:#d6dfdd}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:17px;font-weight:600;letter-spacing:-.4px;margin:0}header small{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:8px}.header-actions,.segmented{display:flex;gap:4px}.segmented{padding:3px;background:#1c1f22;border-radius:6px}.segmented button{border:0;min-width:64px;min-height:30px;padding:4px 12px;font-size:14px}.quiet{border:0;color:var(--muted);font-size:14px;padding:4px 8px}.viewer{min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0a111b}.viewer-tools{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 10px;background:#181b1e;flex-shrink:0;height:46px}.viewer-tools select{font-size:14px;min-height:30px;padding:3px 8px;max-width:54%;background:#181b1e}.viewer-tools button{font-size:14px;min-height:30px;padding:3px 9px}.stage{position:relative;flex:1;min-height:0}.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#overlay{cursor:grab}.echoes{flex:1;min-height:0;display:flex}.echo{width:100%;min-height:0;display:flex;flex-direction:column}.echo>div{padding:10px 14px;font-size:14px;color:#aeb8c0!important}.echo small{float:right;color:var(--muted);font-size:12px}.echo canvas{width:100%;height:0;min-height:0;flex:1 1 0;display:block}.metrics{display:flex;align-items:center;justify-content:flex-end;gap:22px;color:var(--muted);font-size:12px;white-space:nowrap}.metrics b{font-weight:500;color:#c9cdd0;margin-left:5px}.console{border-top:1px solid var(--line);display:grid;grid-template-rows:46px minmax(0,1fr);min-height:0;padding-top:8px}.group-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.group-tabs button{border:0;border-radius:4px;color:var(--muted);font-size:14px;padding:6px}.group-tabs button[aria-selected=true]{background:#262b2d;color:#eef1f0}.controls{min-height:0;padding:14px 12px 8px;max-width:900px;width:100%;margin:0 auto;height:100%}.control-options{display:flex;gap:6px}.control-options button{flex:1;font-size:14px;min-height:36px;padding:5px 8px}.control-options button[aria-pressed=true]{background:transparent;color:#e8e9eb;border-color:#9ba9a5}.control-value{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 0}.control-value label{font-size:14px;color:var(--muted)}output{font-size:26px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.6px}input[type=range]{width:100%;height:40px;margin:8px 0;accent-color:#c6d5ce;cursor:ew-resize;touch-action:pan-x}.endpoints{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.grip-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.grip-buttons button{min-height:46px}.display-toggles{display:flex;gap:6px;margin-top:12px}.display-toggles button{flex:1;font-size:13px;padding:4px}.legacy,[hidden]{display:none!important}dialog{background:#1a1d20;color:#d8dcde;border:1px solid #454b50;border-radius:8px;max-width:500px;width:calc(100% - 32px);font-size:14px;line-height:1.7}dialog::backdrop{background:#0009}dialog h2{font-size:18px}dialog a{color:#c4d6d1}dialog button{float:right}#status{font-size:12px;color:var(--muted);margin:6px 0}.marker-mini{height:50px;max-width:300px}.marker-mini svg{width:100%;height:50px}
 @media(max-width:600px){body{padding-left:10px;padding-right:10px;grid-template-rows:52px minmax(0,1fr) 28px 266px}header small{display:none}header{gap:5px}.header-actions{gap:0}.segmented button{min-width:49px;padding:4px 9px}.group-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.group-tabs button{min-height:31px;padding:3px}.console{grid-template-rows:66px minmax(0,1fr);padding-top:4px}.controls{padding:10px 4px 0}.control-value{margin-top:10px}.metrics{justify-content:space-between;gap:5px;font-size:11px}.viewer-tools{padding:7px 8px}.control-options button{font-size:13px;padding:5px}.display-toggles{margin-top:6px}.display-toggles button{min-height:30px}#status{font-size:11px}}
@@ -16,26 +16,117 @@ body{grid-template-rows:56px minmax(0,1fr) 30px 284px 44px}
 .teer-reference-panel article{max-width:880px;margin:auto}.teer-reference-panel details{border-bottom:1px solid #384043;padding:10px 0}.teer-reference-panel summary{cursor:pointer;font-weight:600;padding:5px}.teer-reference-panel h3{font-size:14px;margin:20px 0 6px;color:#b8d7cd}.teer-reference-panel p{margin:8px 0}.teer-reference-panel ol{padding-left:1.5em}.teer-reference-panel table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0;table-layout:fixed}.teer-reference-panel th,.teer-reference-panel td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px solid #384043;overflow-wrap:anywhere}.teer-reference-panel a{color:#b8d7cd;overflow-wrap:anywhere}.teer-reference-panel .note{font-size:12px;color:#a7b1b1}.teer-reference-panel svg{display:block;max-width:440px;width:100%;height:auto;margin:12px auto;background:#101719;border-radius:6px}
 @media(max-width:600px){body{grid-template-rows:52px minmax(0,1fr) 28px 278px 44px}.teer-references>summary{font-size:13px}.teer-reference-panel{padding:10px;max-height:66dvh}}
 @media(max-height:550px){body{grid-template-rows:42px minmax(0,1fr) 24px 172px 44px}.teer-references>summary{font-size:13px}.teer-reference-panel{max-height:75dvh}}
+#camera{max-width:63%;text-overflow:ellipsis}
+.axis-note{position:absolute;left:10px;top:7px;z-index:1;color:#c9d8e5;font-size:11px;pointer-events:none;background:#0a111bdc;padding:3px 6px;border-radius:4px}
+.axis-note small{margin-left:6px;color:#9eb4c7;font-size:inherit}
+.console{grid-template-rows:40px minmax(0,1fr);overflow:hidden}.group-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.controls{overflow:auto;overscroll-behavior:contain;max-width:1000px;padding:5px 8px 4px}
+.handle-deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.handle-card{min-width:0;background:#101a24;border:1px solid #334657;border-radius:7px;overflow:hidden}
+.handle-card:has(.device-hit[aria-pressed=true]){border-color:#719ab1}
+.handle-figure{height:86px;position:relative;margin:0;background:#11202c}
+.handle-figure svg{display:block;width:100%;height:59px;pointer-events:none}
+.handle-name,.handle-order{position:absolute;top:4px;z-index:1;pointer-events:none;font-size:11px;color:#a9bfce;letter-spacing:.04em}
+.handle-name{left:8px;font-size:13px;font-weight:700;color:#deedf8}.handle-order{right:8px}
+.device-hit{position:absolute;bottom:1px;height:66px;width:var(--hitWidth,16%);min-height:0;background:transparent;border:1px solid transparent;border-radius:5px;transform:translateX(-50%);padding:0 0 2px;display:grid;align-content:end;justify-content:center;font-size:12px;line-height:1;white-space:nowrap;color:#bcd0dd}
+.device-hit:hover,.device-hit[aria-pressed=true]{border-color:#789fb7;background:#2d5e782c;color:#effaff}
+.device-hit span{padding:3px;border-radius:3px;background:#10202bdf}
+.device-setting{padding:5px 9px 4px;border-top:1px solid #344c5e}
+.device-setting .control-value{margin:0}
+.device-setting input[type=range]{height:29px;margin:0;display:block}
+.device-setting output{font-size:18px}.device-setting .control-value label{font-size:13px;color:#dce8ef}
+.device-setting .endpoints{display:flex;font-size:11px;color:#adbdcb}
+.device-setting .device-help{color:#abbfcc;font-size:10px;margin:2px 0 0;line-height:1.25}
+@media(max-width:680px){body{grid-template-rows:52px minmax(0,1fr) 28px 298px 44px}.console{grid-template-rows:34px minmax(0,1fr)}.group-tabs button{font-size:12px}.controls{padding:4px 1px}.handle-deck{grid-template-columns:minmax(0,1fr);gap:4px}.handle-figure{height:75px}.handle-figure svg{height:52px}.device-hit{height:55px;font-size:11px}.device-setting{padding:3px 8px}.device-setting input[type=range]{height:26px}}
+@media(max-height:550px){body{grid-template-rows:42px minmax(0,1fr) 24px 159px 44px}.console{grid-template-rows:31px minmax(0,1fr)}.handle-deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.handle-figure{height:63px}.handle-figure svg{height:44px}.device-hit{height:43px;font-size:10px}.device-setting{padding:3px 6px}.device-setting input[type=range]{height:22px}.device-setting .device-help{display:none}}
+.handle-figure{height:124px;background:radial-gradient(ellipse at 50% 55%,#2e435c,#101c29)}
+.handle-figure canvas{position:absolute;inset:10px 0 26px;width:100%;height:calc(100% - 36px);cursor:pointer;touch-action:manipulation}
+.handle-figure .device-hit{height:27px;font-size:11px;display:grid;place-items:center;padding:0}
+.device-hit span{background:none;padding:0;white-space:nowrap}
+.handle-figure .device-hit[aria-pressed=true]{color:#aeefff;border-color:#5297ac;background:#1d4355}
+@media(max-height:540px){.handle-figure{height:92px}}
+@media all{
+ .handle-deck{grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:0;background:#142536;border:1px solid #344c5e;border-radius:9px;overflow:hidden}
+ .handle-card{display:contents}
+ .handle-figure{grid-row:1;height:clamp(74px,22vw,108px);background:transparent}
+ .handle-figure canvas{inset:18px 0 0;width:100%;height:calc(100% - 18px)}
+ .handle-order{display:none}
+ .handle-name{left:50%;transform:translateX(-50%);top:2px;font-size:12px}
+ .handle-card:has(.device-setting:not([hidden])) .handle-name{color:#7de4ee}
+ .handle-card:has(.device-setting[hidden]) .handle-options{display:none}
+ .handle-options{grid-column:1/-1;grid-row:2;display:flex;padding:2px;gap:2px}
+ .handle-options .device-hit{position:static;transform:none;width:auto;flex:1;min-width:0;height:34px;display:grid;place-items:center;font-size:clamp(10px,2.9vw,13px);padding:0;background:#1e3447}
+ .handle-options .device-hit[aria-pressed=true]{color:#aeefff;border-color:#5297ac;background:#1d4355}
+ .device-setting{grid-row:3;grid-column:1/-1;background:#101a24}
+ .device-setting input[type=range]{height:34px}
+}
+@media(min-width:681px){.handle-figure{height:142px}.handle-options .device-hit{height:30px}}
+#overlay{touch-action:none}
+.view-actions{position:absolute;bottom:8px;right:8px;display:flex;gap:5px}
+.view-actions button{background:#112130ed;color:#d7ebf9;border:1px solid #48617a;border-radius:18px;padding:0 13px;height:36px;font-size:13px}
+.view-actions button[aria-pressed=true]{background:#205464;color:#d7ffff}
+#motionHint{color:#9edfe5;font-size:11px;line-height:16px;text-align:center;margin:1px 0 0} .group-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.handle-name{pointer-events:auto;cursor:pointer;background:none;border:0;padding:0 10px;min-height:22px;top:0;z-index:2}
+.handle-options .device-hit:last-child{flex:1.22}
+.handle-options .device-hit{font-size:clamp(10px,2.75vw,13px)}
+.handle-figure{height:clamp(88px,24vw,160px)}
+.handle-deck{max-width:730px;margin:auto}
+.grip-buttons{grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 0}
+.grip-buttons button{font-size:12px;min-height:40px;padding:3px}
+.grip-buttons button[aria-pressed=true]{background:#255266;color:#c0f4ff}
+.tee-choices{display:flex;gap:6px;margin:6px 0}
+.tee-choices button{flex:1;padding:5px;min-height:36px;font-size:13px}
+.tee-choices button[aria-pressed=true]{border-color:#72c0c7;color:#a5e5e8}
+#teeplane{min-width:0;flex:1}
+#track{font-size:12px;white-space:nowrap}
+.viewer-tools:has(#teeplane:not([hidden])){gap:4px;padding-inline:5px}
+.viewer-tools:has(#teeplane:not([hidden])) select{font-size:12px;min-width:0;padding-inline:2px}
+@media(max-height:550px){.handle-figure{height:106px}.handle-deck{max-width:462px}}
+.example-title,#exampleState{font-size:11px;color:#aac2d4;line-height:1.5;margin:5px 0}.example-title{border-top:1px solid #324554;padding-top:6px}.viewer{position:relative}
+#flags{position:absolute;bottom:5px;left:5px;z-index:4;pointer-events:none;background:#251c0cf2;color:#ffda8c;border-radius:4px;padding:3px 5px;font-size:11px;max-width:47%}
+@media(max-width:420px){.metrics{font-size:10px}.metrics b{margin-left:3px}.control-options button{font-size:12px}}
+.group-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ct-info{font-size:13px;color:#c5d5e1;line-height:1.5;margin:7px 0}
+.ct-info strong{color:#9ee6e9}
+body.ctmode .metrics{display:none}
+#ctmetrics{display:flex;justify-content:space-evenly;align-items:center;font-size:12px;color:#aee7eb}
+body:not(.ctmode) #ctmetrics{display:none}
 </style>
-<header><h1>TEER Lab<small>0.2.1</small></h1><div class="segmented" role="tablist" aria-label="画像表示"><button id="show3d" role="tab" aria-selected="true">3D</button><button id="showtee" role="tab" aria-selected="false">TEE</button></div><div class="header-actions"><button class="quiet" id="reset">Reset</button><button class="quiet" id="info" aria-label="このモデルについて">?</button></div></header>
-<main class="viewer"><div class="viewer-tools"><select id="camera" aria-label="3D視点"><option value="3d">自由視点</option value="sur">Surgical</option><option value="ml">ML側面</option><option value="ap">AP側面</option></select><select id="teeplane" aria-label="TEE断面" hidden><option value="0">Intercommissural</option><option value="1">LVOT / LAX</option></select><select id="phase" aria-label="手技モード"><option value="steer">Steering</option><option value="tsp">Transseptal</option></select><button id="track" hidden>断面追従 ON</button></div><div class="stage" id="stage"><canvas id="gl"></canvas><canvas id="overlay"></canvas></div><div class="echoes" id="echoes" hidden></div></main>
-<div class="metrics"><span>穿刺高<b id="height"></b></span><span>Trajectory<b id="tilt"></b></span><span>Orientation<b id="ori"></b></span></div>
-<div class="console"><nav class="group-tabs" id="groups" role="tablist" aria-label="操作カテゴリー"></nav><div class="controls" id="controls"></div></div>
+<header><h1>TEER Lab<small>0.8.1</small></h1><div class="segmented" role="tablist" aria-label="画像表示"><button id="show3d" role="tab" aria-selected="true">3D</button><button id="showtee" role="tab" aria-selected="false">TEE</button></div><div class="header-actions"><button class="quiet" id="reset">Reset</button><button class="quiet" id="info" aria-label="このモデルについて">?</button></div></header>
+<main class="viewer"><div id="flags" role="status" hidden></div><div class="viewer-tools"><select id="camera" aria-label="3D視点"><optgroup label="患者の体軸"><option value="body-side">患者軸・側面（頭側が上）</option><option value="body-front">患者軸・正面（頭側が上）</option><option value="body-cranial">頭側から見る</option><option value="body-caudal">尾側から見る（CTの向き）</option></optgroup><optgroup label="弁の局所軸"><option value="3d">弁軸・斜め</option><option value="sinus">大動脈基部・バルサルバ洞</option><option value="sur">Surgical</option><option value="ml">弁軸・ML側面</option><option value="ap">弁軸・AP側面</option></optgroup></select><select id="teeplane" aria-label="TEE断面" hidden><option value="0">Intercommissural</option><option value="1">LVOT / LAX</option></select><select id="phase" aria-label="手技モード"><option value="steer">Steering</option><option value="tsp">Transseptal</option></select><button id="track" hidden>断面追従 ON</button></div><div class="stage" id="stage"><canvas id="gl"></canvas><canvas id="overlay"></canvas><div class="axis-note" id="axis-note"></div><div class="view-actions"><button id="focusMV" aria-pressed="false">僧帽弁</button><button id="homeView" aria-label="視点と倍率をリセット">全体</button></div></div><div class="echoes" id="echoes" hidden></div></main>
+<div class="metrics"><span>弁輪高差<b id="height"></b></span><span>軸の傾き<b id="tilt"></b></span><span>アーム偏角<b id="ori"></b></span></div>
+<div id="ctmetrics">CT推定・6例平均　中心間 24.8 mm　角度 129.5°</div><div class="console"><nav class="group-tabs" id="groups" role="tablist" aria-label="操作カテゴリー"></nav><div class="controls" id="controls"></div></div>
 
 <details class="teer-references" id="references"><summary>参考資料 / Reference</summary><div class="teer-reference-panel"><article>
+<details><summary>操作の流れと数値の読み方</summary>
+<ol><li>「穿刺」で上下・前後を変更。TEEでBicaval、Basal SAX、四腔像を切り替え、位置と高さを確認。卵円窩外の表示はモデル上の輪郭に基づきます。</li>
+<li>「手元操作」でSGCまたはCDSを選択。ICとLVOTの両断面で位置と軌道を見比べます。「断面追従」はクリップ基部を追い、オフセット分だけ断面をずらします。LVOT断面は追従点と大動脈弁輪中心を結ぶため、IC断面と常に直交するとは限りません。追従OFFではA2/P2中央が基準です。</li>
+<li>3Dの「僧帽弁」でアームと接合線の向きを確認。DCの進退後も再確認。Gripperは左右個別に切り替えられます。</li></ol>
+<p>弁輪高差は穿刺点から弁輪基準面までの高さ。軸の傾きは弁輪法線に対するDCの角度。アーム偏角は弁輪面に投影し、軸が接合線の高さを通る内外側位置で局所接線への直交からのずれを表示します。範囲外・算出不能は「—」。0°でも位置や把持は保証しません。</p>
+<p>前後・内外は弁の局所軸。auはモデルの任意単位です。穿刺の比較条件は仮説で、実機の操作項目ではありません。計算例は他の手元設定も初期化します。</p></details>
+<details><summary>CT比較の出典と限界</summary>
+<p>Hansen B ほか、STACOM 2025 <a href="https://github.com/Bjonze/Public-Cardiac-CT-Dataset" target="_blank" rel="noopener">A Public Cardiac CT Dataset Featuring the Left Atrial Appendage</a>。<a href="https://github.com/XiaoweiXu/ImageCAS-A-Large-Scale-Dataset-and-Benchmark-for-Coronary-Artery-Segmentation-based-on-CT" target="_blank" rel="noopener">ImageCAS</a> と <a href="https://doi.org/10.1148/ryai.230024" target="_blank" rel="noopener">TotalSegmentator</a> に基づく公開ラベルの先頭6例（1, 10, 100, 1000, 101, 102）を集計。</p>
+<p>左房と左室、左室と大動脈の接触面から弁輪中心と平面を近似し、法線間の鈍角を表示。解剖学的な弁輪を直接計測した値ではありません。僧帽弁中心と法線、大動脈の方位をそろえ、左心耳で左右を確認。四心腔と大動脈近位部の符号付き距離を平均して平滑化。大動脈は基部中心から42 mmで切り出しています。</p>
+<p>少数の自動抽出例で、正常値やTEER患者の代表値ではありません。心腔の境界に隙間が生じ得ます。操作モデルでは6例の平均を基に四心腔の輪郭と大動脈弁輪の位置・傾きを調整しています。患者軸、弁尖、心房中隔、卵円窩、IVC、デバイスの運動は模式設定です。CT比較では手元操作を一時的に非表示にします。</p></details>
+<details><summary>患者座標と正常解剖</summary>
+<p>患者頭尾軸と弁輪の法線は別です。通常の位置関係を参照し、傾斜した僧帽弁輪と、前頭側の大動脈基部を線維性連続部で接続。心房中隔は斜めで、右房は左房より右前下方。卵円窩の前上縁は無冠尖洞に隣接します。</p>
+<p>公開CT由来の平均形状を参考にした教育用モデルです。穿刺高は従来どおり弁輪基準。デバイスの動作やTEEは模式表示で、実機や手技の妥当性を検証するものではありません。</p>
+<p><a href="https://academic.oup.com/europace/article/27/7/euaf134/8218933" target="_blank" rel="noopener">EHRA/EACVI：患者座標と心臓局所軸</a> ・ <a href="https://www.jacc.org/doi/10.1016/j.jcin.2014.06.002" target="_blank" rel="noopener">Saremiら：CT上の位置関係</a> ・ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8147821/" target="_blank" rel="noopener">大動脈基部と卵円窩（Fig. 1）</a> ・ <a href="https://heart.bmj.com/content/85/6/716.full" target="_blank" rel="noopener">Anderson：大動脈–僧帽弁の線維性連続</a></p></details>
 <details><summary>中隔穿刺点の考え方</summary>
 <p><strong>標的弁尖から逆算して、卵円窩内で十分なWorking heightを確保する。</strong> 後方かつ中央〜上方が一般的な出発点。</p>
 <svg viewBox="0 0 340 170" role="img" aria-label="卵円窩と後上方の標準的穿刺領域"><ellipse cx="170" cy="84" rx="63" ry="59" fill="#b29bc522" stroke="#b29bc5" stroke-dasharray="4 3"/><path d="M170 84V25A63 59 0 0 1 233 84Z" fill="#5aab8944"/><circle cx="195" cy="52" r="5" fill="#91d7b6"/><circle cx="54" cy="84" r="22" fill="#a9535b55" stroke="#d68c90"/><g fill="#dce5e4" text-anchor="middle" font-size="11"><text x="170" y="15">Superior</text><text x="170" y="160">Inferior</text><text x="46" y="48">Anterior</text><text x="286" y="84">Posterior</text><text x="54" y="88">Ao</text><text x="170" y="111">Fossa ovalis</text></g></svg>
 <h3>標的と病態による調整</h3><table><tr><th>標的／病態</th><th>穿刺高の傾向</th></tr><tr><td>A1/P1</td><td>比較的低い位置でも対応できる場合がある。</td></tr><tr><td>A2/P2</td><td>標準的な高さ。</td></tr><tr><td>A3/P3</td><td>より高い穿刺を検討。短い水平距離で下向きの軌道を作る必要がある。</td></tr><tr><td>DMR</td><td>弁輪付近または左房側の接合部、特に大きなflailでは高めを検討。</td></tr><tr><td>SMR / FMR</td><td>Tetheringにより接合部が左室側の場合は低めでも操作空間を得られることがある。</td></tr></table>
-<p>ASE 2026では、弁輪面上4.5–5.0 cmが一般的な目安。実際の作業空間は、予定する接合部と穿刺候補点の距離を3D MPRなどで確認する。弁輪面に対する接合部の高さはMRの機序や標的部位で異なる。</p>
+<p>ASE 2026では、弁輪面上4.5–5.0 cmが一般的な目安。実際の作業空間は、予定する接合部と穿刺候補点の距離を3D MPRなどで確認する。予定接合点基準の目安は4.0–4.5 cm。画面の弁輪高差とは測定基準が異なります。弁輪面に対する接合部の高さはMRの機序や標的部位で異なる。</p>
 <h3>不適切な穿刺点</h3><table><tr><th>位置</th><th>懸念</th></tr><tr><td>前方過多</td><td>Aorta hugger・AP軌道不良</td></tr><tr><td>後方過多</td><td>前方への補正が必要</td></tr><tr><td>低すぎる</td><td>屈曲・操作空間不足</td></tr><tr><td>高すぎる</td><td>弁への到達や左室進入が難しくなる可能性</td></tr><tr><td>卵円窩外</td><td>穿通・心タンポナーデ等の危険</td></tr></table>
-<h3>TEEの確認</h3><table><tr><th>断面</th><th>評価</th></tr><tr><td>Bicaval（80–110°）</td><td>Superior / Inferior</td></tr><tr><td>大動脈弁短軸像（SAX）</td><td>Anterior / Posterior、大動脈との関係</td></tr><tr><td>四腔像（0–30°）</td><td>弁輪からの高さ。必要に応じ3D MPRで補完。</td></tr></table><p>標的同定 → 接合面の位置 → Working height → 卵円窩内の候補 → 軌道評価。角度・高さは個別解剖に応じて変更する。</p>
+<h3>TEEの確認</h3><table><tr><th>断面</th><th>評価</th></tr><tr><td>Bicaval（約90–120°）</td><td>Superior / Inferior</td></tr><tr><td>大動脈弁短軸像（SAX）</td><td>Anterior / Posterior、大動脈との関係</td></tr><tr><td>四腔像（0–30°）</td><td>弁輪からの高さ。必要に応じ3D MPRで補完。</td></tr></table><p>標的同定 → 接合面の位置 → Working height → 卵円窩内の候補 → 軌道評価。角度・高さは個別解剖に応じて変更する。</p>
 <p class="note">出典：<a href="https://www.asecho.org/guideline/intraprocedural-imaging-for-mitral-valve-transcatheter-edge-to-edge-repair/" target="_blank" rel="noopener noreferrer">ASE M-TEER imaging guideline (2026)</a></p></details>
 <details><summary>ノブの調整順序とSteering strategy</summary>
 <p><strong>Height → Position と Trajectory → Orientation → Depth → Reconfirmation。</strong> 目的に応じて操作を選び、必要な項目に戻って再評価するための整理。</p>
-<ol><li>Working height：SGCとSSの操作空間を確保し、Straddleを確認。</li><li>Position：標的の直上へ。Mを足す、SGC posterior torque、必要に応じたシステムの引き戻しが、文献に示された一例。</li><li>Trajectory：Intercommissural・LVOT両断面で、予定する把持点への軌道を確認。位置と角度は反復調整。</li><li>Orientation：DC rotationで局所coaptation lineに対しアームを垂直にする。</li><li>Depth：DCの進退で軌道に沿って調整し、左室進入後も位置・角度・回転を再確認。</li></ol>
+<ol><li>Working height：SGCとSSの操作空間を確保し、Straddleを確認。</li><li>Position：標的の直上へ。Mを足す、SGC posterior torque、必要に応じたシステムの引き戻しが、文献に示された一例。</li><li>Trajectory：Intercommissural・LVOT両断面で、予定する把持点への軌道を確認。位置と角度は反復調整。</li><li>Orientation：DC rotationで局所coaptation lineに対しアームを垂直にする。</li><li>Depth：DCの進退で軌道に沿って調整し、左室進入後も位置・角度・回転を再確認。</li><li>把持後・リリース前に両弁尖の挿入と安定性、残存MR、平均圧較差、残存弁口面積を再評価。リリース後も再確認し、心嚢液・医原性心房中隔欠損も評価。</li></ol><p>本モデルでは弁尖の取り込み、腱索との干渉、組織の変形、血流、留置は再現しません。Gripperの表示は開閉状態のみです。</p>
 <h3>位置と軌道を区別する</h3><svg viewBox="0 0 340 125" role="img" aria-label="位置偏位と軌道偏位の違い"><g fill="none" stroke-linecap="round"><path d="M8 91H160M180 91H332" stroke="#c2988e" stroke-width="4"/><path d="M82 25V103M254 25V103" stroke="#82919f" stroke-dasharray="4 3"/><path d="M44 27V66M222 27L254 66" stroke="#81b4e9" stroke-width="5"/><path d="M44 66V91M254 66L275 91" stroke="#e4b783" stroke-dasharray="4 3" stroke-width="2"/></g><g fill="#87c9ac"><circle cx="82" cy="91" r="4"/><circle cx="254" cy="91" r="4"/></g><g fill="#dce5e4" font-size="11" text-anchor="middle"><text x="82" y="15">Position：平行移動</text><text x="254" y="15">Trajectory：角度修正</text></g></svg>
 <table><tr><th>問題</th><th>代表的な操作</th></tr><tr><td>軌道良好・標的より外側（Lateral）</td><td>System Pull</td></tr><tr><td>軌道良好・標的より内側（Medial）</td><td>System Push</td></tr><tr><td>Lateral / Medial dive</td><td>M/Lで角度補正を検討</td></tr><tr><td>Anterior / Posterior偏位</td><td>反対方向のSGC torqueを検討</td></tr><tr><td>Aorta hugger</td><td>SGC＋、必要に応じMとanterior torqueで補正</td></tr><tr><td>Height不足</td><td>Posterior torque＋Aを検討。外側へ移動した場合はMで位置を再調整</td></tr><tr><td>Height過剰</td><td>Mを緩め、Anterior torque＋Pで調整する方法を検討</td></tr><tr><td>Orientation不良</td><td>DC rotation、位置を再確認</td></tr></table>
+<h3>穿刺タブの計算例</h3><p>卵円窩中心から中隔面に沿う上方変位を+4 mmに固定し、クリップの軸がA2/P2中央を通り弁輪基準面に垂直となる位置を探索しました。軸のずれは接合中央と同じ高さで評価します。クリップ基部は接合中央の約8 mm上に置きました。把持やアームの向きは評価に含めていません。ボタンで手元操作も含め例の設定に戻ります。臨床用の推奨値ではありません。</p><h3>中隔通過時の向き</h3><p>頭側・尾側の視点は平行投影です。SGCの回転と±が0のとき、IVC出口と穿刺点が定める鉛直面内でガイドが曲がります。穿刺後も進入方向を引き継ぎ、標的への自動補正は行いません。初期位置は弁中央から外れます。本体回転では穿刺点を支点に、左房内のSGC全体が向きを変えます。屈曲面には追加の軸回転を加えません。IVC出口の18 mm足側で中心軸を拘束し、出口では血管内の移動を許容します。回転は等倍を仮定し、中隔にほぼ平行になる手前で制限します。SSの基準方向は患者左向きから前方へ25°と仮定しています。いずれも実測値ではありません。水色の線はSGC先端の小弯側を示すモデル上の目印です。＋で線の側に屈曲し、−で同じ面内で伸びます。直線部・右房側では先端の印をシャフトに沿って延長しています。右房内のたわみは弾性梁の簡易近似で、実測剛性・壁接触・中隔の変形は含みません。</p><h3>押し引きとノブの連動</h3><p>手元では架台ごとSGCとCDSを頭側へ押す（Push）か、尾側へ引きます（Pull）。穿刺点を支点にシャフトが滑り、右房内のたわみと通過角が連動します。左房側のSGC屈曲部は長さと曲げ角を維持します。支点での傾きは送り量と拘束点までの距離から近似しています。弁上では標準位置でPushは主に外側、Pullは主に内側へ動き、穿刺位置とSGCの曲がり方により前後成分も生じます。水色の破線は、選択中の操作だけを基準値に戻した位置からの変位です。穿刺では選択軸の初期値（+4 mm）を基準とし、他の操作は固定します。表示は弁の局所軸に沿った方向です。</p><p>標準位置で＋はSGC基部を後方へ、MはClipを内側・前方へ動かします。係数は方向の学習用に設定した仮定値で、実機の移動量・角度を予測するものではありません。</p><h3>手元の模式図</h3><p>先端を左、手元を右に表示。押し引きのスライダーも左へ動かすと前進、右へ動かすと後退します。機器やノブ、下の操作名をタップすると直下にスライダーが開きます。G4の写真を参考にした学習用モデルです。寸法、ノブの回転量、先端への伝達は模式的です。±・A/P・開閉の回転方向は未照合です。</p>
+<p class="note"><a href="https://manuals.eifu.abbott/content/dam/av/manuals-eifu/vascular/EL2123342.pdf#page=13" target="_blank" rel="noopener">Abbott IFU：ハンドル部品</a> ・ <a href="https://www.my-connext.com/fileadmin/connext/downloads-content/mitraclip/g4-procedural-positioning-and-imaging-guide.pdf" target="_blank" rel="noopener">G4 ハンドル写真</a> ・ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11588182/" target="_blank" rel="noopener">Chhatriwallaら：SGCの回転とCDSの操作</a> ・ <a href="https://mmcts.org/tutorial/593" target="_blank" rel="noopener">MMCTS：M側への回転の記載</a></p>
 <h3>Knobologyの副次作用</h3><p>標準配置ではMを加えるとMedialかつAnteriorへ、AはAnterior・Lateral・上方、PはPosterior・Medial・下方へ変位し得る。System push/pullは主にML方向の位置調整、M/Lは主に軌道の調整に用いる。操作ごとの変位は穿刺点・ノブ設定・心房形状に依存するため、TEEと透視で確認しながら補正する。</p>
 <p class="note">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11588182/" target="_blank" rel="noopener noreferrer">Advanced Steering Maneuvers (2022)</a>。シミュレーターの運動学と実機の動きが完全に一致するとは限らない。</p></details>
 <details><summary>MitraClip G4のクリップサイズ選択</summary>
@@ -51,53 +142,718 @@ body{grid-template-rows:56px minmax(0,1fr) 30px 284px 44px}
 <p class="note">教育用の概念整理。施設の手技指針・添付文書・正式なトレーニングを代替しない。モデルの臨床的妥当性は未検証。図はオリジナルの模式図で、製品の実寸・実機挙動を保証しない。</p>
 </article></div></details>
 <div class="legacy"><div id="views"><button data-view="3d">3D</button><button data-view="sur">Surgical</button><button data-view="ml">ML側面</button><button data-view="ap">AP側面</button></div><button id="tsp">Transseptal</button><button id="steer">Steering</button><div id="presets"></div><svg><g id="markers"></g><text id="strtext"></text></svg></div>
-<dialog id="about"><button id="closeinfo">閉じる</button><h2>TEER Lab</h2><p>教育用の幾何学モデルです。TEEは模式的な切断面で、超音波画像ではありません。臨床判断・実機トレーニングの代替には使用できません。</p><p>3D：ドラッグで回転、ホイールで拡大縮小。下のカテゴリーと操作を選び、スライダーで調整します。</p><p><a href="https://github.com/jorge0061/teer-lab#readme" target="_blank" rel="noopener">参考文献・モデルの制限</a></p></dialog>
+<dialog id="about"><button id="closeinfo">閉じる</button><h2>TEER Lab</h2><p>「穿刺」→「手元操作」で対応する断面に切り替わります。画面下の「参考資料」に操作の流れと数値の読み方があります。</p><p>教育用の幾何学モデルです。TEEは模式的な切断面で、超音波画像ではありません。臨床判断・実機トレーニングの代替には使用できません。</p><p>3D：1本指で回転、2本指で拡大縮小・移動。「僧帽弁」で左房側から拡大し、シャフトを半透明にします。「全体」で視点をリセット。心腔と血管は一体化した模式形状です。肺静脈入口の縦横比と大きさは<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4866618/" target="_blank" rel="noopener">CT研究の平均径</a>を参考にしています。入口形状には平滑化とデフォルメを加えています。個別CTの再構成ではありません。3D視点の「大動脈基部・バルサルバ洞」で3つの洞を拡大できます。洞の膨らみと交連の配置は模式形状です。僧帽弁と大動脈弁は観察用に両方を閉じた静的な模式形状です。心周期は再現していません。手元操作でSGCまたはCDSをタップして操作を選びます。GripperはCDS内にあります。TEE設定で表示範囲を変更できます。SteeringではIC・LVOTの各オフセットを選ぶと該当断面に切り替わります。</p><p><a href="https://github.com/jorge0061/teer-lab#readme" target="_blank" rel="noopener">参考文献・モデルの制限</a></p></dialog>
+<script src="ct.js"></script><script src="walls.js"></script>
 <script id="kinematics">
 'use strict';
 const PI=Math.PI, R=x=>x*PI/180,G=x=>x*180/PI,A=(a,b)=>a.map((v,i)=>v+b[i]),S=(a,b)=>a.map((v,i)=>v-b[i]),M=(a,k)=>a.map(v=>v*k),D=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0),C=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],N=a=>M(a,1/(Math.hypot(...a)||1)),mix=(a,b,t)=>A(M(a,1-t),M(b,t)),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 function rot(v,k,a){return A(A(M(v,Math.cos(a)),M(C(k,v),Math.sin(a))),M(k,D(k,v)*(1-Math.cos(a))))}
 function transport(v,t0,t1){const ax=C(t0,t1),l=Math.hypot(...ax);return l<1e-9?v:rot(v,M(ax,1/l),Math.atan2(l,D(t0,t1)))}
-function roll(f,a){return {...f,u:rot(f.u,f.t,a),v:rot(f.v,f.t,a)}}
+
 function arc(f,l,bu,bv){const th=Math.hypot(bu,bv);if(th<1e-9){const p=A(f.p,M(f.t,l));return{ps:[f.p,p],end:{...f,p}}}const n=N(A(M(f.u,bu),M(f.v,bv))),ax=N(C(f.t,n)),ps=Array.from({length:25},(_,i)=>{const a=th*i/24;return A(f.p,A(M(f.t,l*Math.sin(a)/th),M(n,l*(1-Math.cos(a))/th)))});return{ps,end:{p:ps[24],t:rot(f.t,ax,th),u:rot(f.u,ax,th),v:rot(f.v,ax,th)}}}
-const F=[30,0,40],Sup=N([-.12,-.18,1]),rawP=[-.32,1,0],Post=N(S(rawP,M(Sup,D(rawP,Sup)))),RA=N(C(Post,Sup));const fossa=(si,ap)=>A(F,A(M(Sup,si),M(Post,ap)));
-const defs=[['Transseptal puncture',[['si','Inferior − / Superior +',-16,16,4,' mm'],['p','Anterior − / Posterior +',-12,12,4,' mm']]],['SGC handle',[['plus','Minus / Plus',-21,22,0,' au'],['torque','Anterior / Posterior torque',-65,65,0,'°'],['push','System Pull / Push',-6,6,0,' mm']]],['Steerable Sleeve',[['m','L / M knob',-35,35,0,' au'],['ap','A / P knob',-35,35,0,' au'],['str','Straddle',-6,6,0,' mm']]],['DC / Clip',[['advance','DC Pull / Push',5,40,15,' mm'],['rot','DC rotation',-180,180,0,'°'],['open','Arm angle',0,240,120,'°']]],['TEE / Display',[['ml','Intercommissural offset',-18,18,0,' mm'],['apoff','LVOT offset',-18,18,0,' mm'],['opacity','IAS opacity',10,100,65,'%']]]];
-const defaults=()=>Object.fromEntries(defs.flatMap(([n,ds])=>ds.map(([id,l,a,b,v])=>[id,v])));
-function kine(s,gr=[false,false]){const punct=fossa(s.si,s.p),t0=[-1,0,0],u0=[0,0,-1],v0=[0,1,0];
-// System slide: the bend starts further along a fixed axis. Neither curved segment changes length or angle.
-const bendStart=A(punct,M(t0,8+s.push)),sgStart=roll({p:bendStart,t:t0,u:u0,v:v0},-R(s.torque)),sg=arc(sgStart,12,R(35+s.plus),0),t=sg.end.t,out=A(sg.end.p,M(t,6)),cd={p:out,t,u:transport(u0,t0,t),v:transport(v0,t0,t)};
-const lead=Math.max(0,s.str),exposure=1+Math.min(0,s.str)/20,ssStart={...cd,p:A(out,M(t,lead))},ss=arc(ssStart,20*exposure,R((55+s.m)*exposure),R(s.ap*exposure)),dc=ss.end,hub=A(dc.p,M(dc.t,s.advance)),armAxis=N(rot(dc.v,dc.t,R(s.rot))),angle=R(s.open/2),arms=[-1,1].map(sign=>A(hub,A(M(armAxis,sign*9*Math.sin(angle)),M(dc.t,-9*Math.cos(angle))))),pivot=A(hub,M(dc.t,-4)),grips=arms.map((p,i)=>gr[i]?mix(pivot,p,.82):A(pivot,A(M(dc.t,-3),M(armAxis,i?1.3:-1.3)))),hit=dc.t[2]<-.025?A(hub,M(dc.t,-hub[2]/dc.t[2])):null;
-return{punct,bendStart,sg,out,cd,ssStart,ss,dc,hub,arms,armAxis,pivot,grips,hit}}
-</script><script>
-const $=id=>document.getElementById(id),oc=$('overlay'),gc=$('gl'),ctx=oc.getContext('2d');let s=defaults(),gr=[false,false],inputs={},yaw=.55,pitch=.65,zoom=1.2,wall=false,axes=false,planesOn=true,labels=true,track=true,mode='steer',geo,faces=[],anatomy=[],marks=[],lines=[],W=600,H=400,K=4;
-let activeGroup=1, activeParameter={}, imageMode='3d', teeIndex=0;
-const groupNames=['穿刺','SGC','Sleeve','DC / Clip','表示','Gripper'];
-const shortNames={si:'穿刺高',p:'前後位置',plus:'Plus / Minus',torque:'Torque',push:'Push / Pull',m:'M / L',ap:'A / P',str:'Straddle',advance:'Push / Pull',rot:'Rotation',open:'開閉',ml:'IC offset',apoff:'LVOT offset',opacity:'IAS透過度'};
-function renderControls(){
- $('groups').innerHTML='';groupNames.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.setAttribute('role','tab');b.setAttribute('aria-selected',i===activeGroup);b.onclick=()=>{activeGroup=i;renderControls();};$('groups').append(b)});
- const box=$('controls');box.innerHTML='';inputs={};
- if(activeGroup===5){box.innerHTML='<div class="grip-buttons"><button id="g1"></button><button id="g2"></button><button id="up">Both up</button><button id="down">Both down</button></div><p id="status"></p>';for(const [id,fn] of [['g1',()=>gr[0]=!gr[0]],['g2',()=>gr[1]=!gr[1]],['up',()=>gr=[false,false]],['down',()=>gr=[true,true]]])if($(id))$(id).onclick=()=>{fn();draw()};draw();return;}
- const ds=defs[activeGroup][1],selected=activeParameter[activeGroup]||ds[0][0],opts=document.createElement('div');opts.className='control-options';
- for(const [id] of ds){const b=document.createElement('button');b.textContent=shortNames[id];b.setAttribute('aria-pressed',id===selected);b.onclick=()=>{activeParameter[activeGroup]=id;renderControls()};opts.append(b)}box.append(opts);
- const [id,label,min,max,,unit]=ds.find(d=>d[0]===selected);const row=document.createElement('div');row.innerHTML=`<div class="control-value"><label for="${id}">${label}</label><output for="${id}">${s[id]}${unit}</output></div><input id="${id}" type="range" min="${min}" max="${max}" value="${s[id]}"><div class="endpoints"><span>${min}${unit}</span><span>${max}${unit}</span></div>`;box.append(row);const i=row.querySelector('input'),o=row.querySelector('output');inputs[id]={i,o,unit};i.oninput=()=>{s[id]=+i.value;o.textContent=s[id]+unit;draw()};
- if(activeGroup===4){const tools=document.createElement('div');tools.className='display-toggles';for(const [name,read,toggle] of [['心房壁',()=>wall,()=>wall=!wall],['TEE面',()=>planesOn,()=>planesOn=!planesOn],['局所軸',()=>axes,()=>axes=!axes],['ラベル',()=>labels,()=>labels=!labels]]){const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',read());b.onclick=()=>{toggle();b.setAttribute('aria-pressed',read());draw()};tools.append(b)}box.append(tools)}
+// Motion is evaluated in the mitral reference frame. Body directions are unit vectors in that same scene.
+const planeComponent=(v,n)=>S(v,M(n,D(v,n)));
+const Head=N([-.30,-.48,.824]); // Representative attitudinal orientation, not CT measurements.
+const Anterior=N(planeComponent([0,-1,0],Head)),Right=N(C(Head,Anterior));
+const bodyPoint=(r,a,h)=>A(M(Right,r),A(M(Anterior,a),M(Head,h)));
+const F=[27,-4,35];
+const RA=N(bodyPoint(.86,.46,-.23)); // Septal normal pointing into the right atrium.
+const Sup=N(planeComponent(Head,RA)),Post=N(C(Sup,RA)); // In-plane superior and posterior.
+const fossa=(si,ap)=>A(F,A(M(Sup,si),M(Post,ap)));
+const LAcenter=[-8,8,30],RAcenter=A(F,bodyPoint(19,15,-13)),LVcenter=[-5,1,-28];
+const IVC=A(RAcenter,bodyPoint(0,-8,-25)),SVC=A(RAcenter,bodyPoint(1,4,23));
+// Match CT mean spacing and inclination. Retain a modeled 2.5 mm rise for septal clearance.
+const aoTilt=R(180-129.491);
+const aoBase=A(M(N([11,-26,0]),Math.sqrt(24.769**2-2.5**2)),[0,0,2.5]),aoDir=A(M(N([.198,-.738,0]),Math.sin(aoTilt)),[0,0,Math.cos(aoTilt)]),aoRight=N(planeComponent([1,0,0],aoDir)),aoBack=N(C(aoDir,aoRight));
+const aoSinus=A(aoBase,M(aoDir,15)),aoSTJ=A(aoBase,M(aoDir,23)),aoAsc=A(aoSTJ,bodyPoint(4,-4,27));
+const aoArc=(center,r,t)=>A(center,A(M(aoRight,r*Math.cos(t)),M(aoBack,r*Math.sin(t))));
+// Three sinus pockets. Match both radius and slope at the STJ.
+const sinusPhase=.37*PI,sector=2*PI/3;
+function sinusRadius(a,v){
+ const pocket=(1+Math.cos(3*(a-sinusPhase)))/2;
+ const envelope=Math.sin(PI*v)**2;
+ return 9.2+.8*v*v*(3-2*v)+envelope*(1.1+2.55*pocket);
 }
-function syncViewer(){const tee=imageMode==='tee';$('stage').hidden=tee;$('echoes').hidden=!tee;$('camera').hidden=tee;$('teeplane').hidden=!tee;$('track').hidden=!tee;$('phase').hidden=tee;$('show3d').setAttribute('aria-selected',!tee);$('showtee').setAttribute('aria-selected',tee);draw()}
+function sinusPoint(a,v){return aoArc(A(aoBase,M(aoDir,23*v)),sinusRadius(a,v),a)}
+const ncSinus=sinusPoint(sinusPhase,16/23);
+function ascendingPoint(a,v){
+ const delta=S(aoAsc,aoSTJ),start=M(aoDir,Math.hypot(...delta));
+ const c=A(aoSTJ,A(M(start,v-v**3/3),M(S(delta,M(start,2/3)),v**3)));
+ const axis=N(A(M(start,1-v*v),M(S(delta,M(start,2/3)),3*v*v)));
+ const r=N(planeComponent(aoRight,axis)),b=N(C(axis,r));
+ return A(c,A(M(r,10*Math.cos(a)),M(b,10*Math.sin(a))));
+}
+// Parametric closed valve in local coordinates. Shared free edge keeps both surfaces continuous.
+const commissureY=-3;
+function mvHinge(t){
+ const y=Math.sin(t),x=Math.cos(t);
+ return [22*x,commissureY*x*x+(y<0?15*y+1.5*y**3:16*y),(y<0?2.2:4.3)*y*y-1.6-.85*y]
+}
+function mvEdge(u){
+ const a=PI*u,x=Math.cos(a),w=Math.sin(a),groove=mvGroove(x);
+ return [22*x,commissureY+w*(4.1+2.7*w-.35*x),-1.6-w*(2.4+.85*groove+.4*x)]
+}
+function mvGroove(x){return Math.exp(-(((x+.43)/.075)**2))+Math.exp(-(((x-.47)/.08)**2))}
+function leaflet(side,u,v){
+ const a=PI*u,w=Math.sin(a),x=Math.cos(a),p=mix(mvHinge(side*a),mvEdge(u),v);
+ const arch=w*Math.sin(PI*v),post=side>0,g=mvGroove(x);
+ p[1]+=arch*(post?1.15+1.55*g:-1.45);
+ p[2]+=arch*(post?2.5-3.3*g+.45*Math.cos(4*PI*x):1.7-.65*x*x);
+ p[2]-=w*Math.sin(PI*v*2)*.52;
+ return p
+}
+const materialCurtain=(u,v)=>mix(mvHinge(PI*(1.46+.33*u)),aoArc(aoBase,9.2,PI*(.80-.60*u)),v);
+const camPresets={
+ sinus:{r:aoRight,u:aoBack,d:aoDir,note:'大動脈側から｜バルサルバ洞'},
+ 'body-side':{r:M(Anterior,-1),u:Head,d:M(Right,-1),note:'左側面｜左が前、上が頭側'},
+ 'body-front':{r:M(Right,-1),u:Head,d:Anterior,note:'正面｜左が患者右、上が頭側'},
+ 'body-cranial':{r:Right,u:Anterior,d:Head,note:'頭側から｜右が患者右、上が前'},
+ 'body-caudal':{r:M(Right,-1),u:Anterior,d:M(Head,-1),note:'尾側から｜左が患者右、上が前'}
+};
+const defs=[['Transseptal puncture',[['si','下方 − / 上方 +',-16,16,4,' mm'],['p','前方 − / 後方 +',-12,12,4,' mm']]],['SGC handle',[['plus','Minus / Plus',-21,22,0,' au'],['torque','Anterior / Posterior torque',-65,65,0,'°'],['push','架台ごと Pull / Push',-6,6,0,' mm']]],['Steerable Sleeve',[['m','L / M knob',-35,35,0,' au'],['ap','A / P knob',-35,35,0,' au'],['str','Straddle',-6,6,0,' mm']]],['DC / Clip',[['advance','DC Pull / Push',5,40,15,' mm'],['rot','DC rotation',-180,180,0,'°'],['open','Arm angle',0,240,120,'°']]],['TEE / Display',[['ml','Intercommissural offset',-18,18,0,' mm'],['apoff','LVOT offset',-18,18,0,' mm'],['opacity','IAS opacity',10,100,65,'%']]]];
+const defaults=()=>({experiment:0,...Object.fromEntries(defs.flatMap(([n,ds])=>ds.map(([id,l,a,b,v])=>[id,v])))});
+// Shared caval centerline, then a tangent-matched atrial sweep to the selected puncture.
+const cavalAxis=N(bodyPoint(2,-2,29));
+const cavalPoint=d=>A(IVC,M(cavalAxis,d));
+// Flexible span starts 18 mm below the IVC ostium. The lumen limits
+// lateral play at the outlet. The septum fixes position, not pitch.
+function approach(punct,torque=0,push=0){
+ const span=S(punct,IVC),height=D(span,Head);
+ const b=A(IVC,M(Head,.80*height)),neutral=N(S(punct,b));
+ const twist=-R(torque),anchor=cavalPoint(-18);
+ const travel=Math.hypot(...S(punct,anchor));
+ const side=N(C(neutral,Head));
+ const pitch=-Math.atan2(push,travel)*.40;
+ const feed=rot(neutral,side,pitch);
+ let yaw=twist;
+ // Stop only where the guide would become tangent to the septum.
+ if(D(rot(feed,Head,yaw),RA)>-.09){
+  let lo=0,hi=1;
+  for(let i=0;i<16;i++){const f=(lo+hi)/2;if(D(rot(feed,Head,twist*f),RA)<-.09)lo=f;else hi=f}
+  yaw=twist*lo
+ }
+ const t0=rot(feed,Head,yaw),slope=S(t0,neutral);
+ const shift=M(planeComponent(slope,Head),-2.1);
+ const outlet=A(IVC,shift),points=[cavalPoint(-29),anchor];
+ for(let i=1;i<=9;i++){
+  const f=i/9;
+  points.push(A(cavalPoint(-18+18*f),M(shift,f*f*(3-2*f))))
+ }
+ const last=points.length-1;
+ const a=A(IVC,M(Head,.46*height)),base=[IVC],lengths=[0];
+ let L=0;
+ for(let i=1;i<=48;i++){
+  const t=i/48,x=mix(IVC,a,t),y=mix(a,b,t),z=mix(b,punct,t);
+  const p=mix(mix(x,y,t),mix(y,z,t),t);
+  L+=Math.hypot(...S(p,base.at(-1)));lengths.push(L);base.push(p)
+ }
+ const offsets=lengths.map((s,i)=>{
+  const u=s/L;
+  return [A(M(shift,(1-u)**2*(1+2*u)),M(slope,L*u**3*(u-1))),M(S(mix(IVC,punct,u),base[i]),16*u*u*(1-u)*(1-u))]
+ });
+ let target=L+18;
+ for(let i=2;i<=last;i++)target-=Math.hypot(...S(points[i],points[i-1]));
+ let lo=-.6,hi=.95;
+ for(let pass=0;pass<15;pass++){
+  const f=(lo+hi)/2;let len=0;
+  for(let i=1;i<48;i++){
+   const [bend,flatten]=offsets[i];
+   points[i+last]=A(A(base[i],bend),M(flatten,f));
+   len+=Math.hypot(...S(points[i+last],points[i+last-1]))
+  }
+  len+=Math.hypot(...S(punct,points.at(-1)));
+  if(len>target)lo=f;else hi=f
+ }
+ points.push(punct)
+ return {points,t0,neutral,twist,yaw,pitch,outlet,last}
+}
+function accessPath(q){return q.access.points}
+// Angle in the annular projection at the shaft's predicted ML crossing.
+function armError(q){
+ const t=q.dc.t,a=q.armAxis;
+ if(t[2]>=-.025||Math.hypot(a[0],a[1])<1e-6)return null;
+ let x=q.hub[0];
+ for(let i=0;i<8;i++){
+  const z=mvEdge(Math.acos(cl(x/22,-1,1))/PI)[2];
+  const next=q.hub[0]+(z-q.hub[2])*t[0]/t[2];
+  if(Math.abs(next-x)<.001){
+   if(Math.abs(next)>=22)return null;
+   const u=Math.acos(next/22)/PI,d=S(mvEdge(Math.min(1,u+.0001)),mvEdge(Math.max(0,u-.0001)));
+   return G(Math.atan2(Math.abs(a[0]*d[0]+a[1]*d[1]),Math.abs(a[0]*d[1]-a[1]*d[0])))
+  }
+  x=next
+ }
+ return null
+}
+const foOffset=s=>s.experiment===1?-4:0;
+function kine(s,gr=[false,false]){
+ const punct=fossa(s.si,s.p+foOffset(s)),access=approach(punct,s.torque,s.push),t0=access.t0;
+ const u0=N(planeComponent(M(Head,-1),t0)),v0=N(C(u0,t0));
+ const length=8+s.push;
+ const initial={p:punct,t:t0,u:u0,v:v0};
+ // Feed through the fixed puncture; rotate the entire preformed curve.
+ const flex=R(35+s.plus);
+ const entry=arc(initial,length,0,0);
+ const bendStart=entry.end.p,a0=R(s.experiment===2?15:0),sgStart={...entry.end,u:rot(u0,t0,a0),v:rot(v0,t0,a0)};
+ const sg=arc(sgStart,12,flex,0),t=sg.end.t,out=A(sg.end.p,M(t,6));
+ // Independent illustrative SS clocking, carried along the guide.
+ const clock=rot(M(Right,-1),Head,R(25));
+ const sleeveU=transport(transport(transport(clock,Head,t0),t0,entry.end.t),entry.end.t,t);
+ const cd={p:out,t,u:sleeveU,v:N(C(sleeveU,t))};
+const lead=Math.max(0,s.str),exposure=1+Math.min(0,s.str)/20,ssStart={...cd,p:A(out,M(t,lead))},ss=arc(ssStart,20*exposure,R((55+s.m+.24*s.ap)*exposure),R((s.ap-.31*s.m)*exposure)),dc=ss.end,hub=A(dc.p,M(dc.t,s.advance)),armAxis=N(rot(dc.v,dc.t,R(s.rot))),angle=R(s.open/2),arms=[-1,1].map(sign=>A(hub,A(M(armAxis,sign*9*Math.sin(angle)),M(dc.t,-9*Math.cos(angle))))),pivot=A(hub,M(dc.t,-4)),grips=arms.map((p,i)=>gr[i]?mix(pivot,p,.82):A(pivot,A(M(dc.t,-3),M(armAxis,i?1.3:-1.3)))),hit=dc.t[2]<-.025?A(hub,M(dc.t,-hub[2]/dc.t[2])):null;
+return{punct,access,t0,entry,bendStart,sg,out,cd,ssStart,ss,dc,hub,arms,armAxis,pivot,grips,hit}}
+</script><script>
+const $=id=>document.getElementById(id),oc=$('overlay'),gc=$('gl'),ctx=oc.getContext('2d');let s=defaults(),gr=[false,false],inputs={},camMode='body-side',yaw=0,pitch=0,zoom=1.12,wall=true,axes=false,planesOn=false,labels=true,track=true,mode='steer',geo,faces=[],anatomy=[],marks=[],lines=[],W=600,H=400,K=4;
+let activeGroup=1, activeParameter={}, imageMode='3d', teeIndex=0;
+let lastHandle=1,teeWide=false;
+const shortNames={si:'上下位置',p:'前後位置',plus:'Plus / Minus',torque:'Torque',push:'Push / Pull',m:'M / L',ap:'A / P',str:'Straddle',advance:'Push / Pull',rot:'Rotation',open:'開閉',ml:'IC offset',apoff:'LVOT offset',opacity:'IAS透過度'};
+const handleSchema={
+ sgc:{title:'SGC',caption:'',initial:'plus',parts:[
+  ['torque','本体回転',16,1],['plus','＋／−',50,1],['push','押す／引く',84,1],]},
+ cds:{title:'CDS',caption:'DC ＋ スリーブ',initial:'m',parts:[
+  ['m','M/L',8.5,2],['ap','A/P',25,2],['str','Sleeve',41.5,2],['advance','DC移動',58,3],['rot','DC回転',74.5,3],['open','開閉',91,3],['grip','Gripper',98,5]]}
+};
+const handleText={
+ plus:['−：伸ばす','＋：水色の線側へ曲げる','＋／−で屈曲を表示。回転方向は仮設定。'],
+ torque:['反時計：前方','時計：後方','回転は術者側から先端方向を見た向き。'],
+ push:['← Push（頭側）','Pull（尾側）→','架台ごとSGCとCDSを動かします。'],
+ m:['L側','M側','M側は時計回りとして表示。回転量は模式。'],
+ ap:['A側','P側','A／Pの方向を表示。回転方向は仮設定。'],
+ str:['← 先端側','手元側 →','スリーブを軸方向に移動。'],
+ advance:['← Push（先端側）','Pull（手元側）→','DCをスリーブに対して移動。'],
+ rot:['反時計回り','時計回り','術者側から見た手元回転。先端への伝達は模式。'],
+ open:['閉じる','開く／反転','アーム角の変化を表示。回転方向は仮設定。']
+};
+let deviceSlots={};
+const displayedGroups=[[0,'穿刺'],[1,'手元操作'],[4,'表示'],[6,'CT比較']];
+const activeHandle=()=>activeGroup===5||(activeGroup>=1&&activeGroup<=3);
+// Orthographic mesh rasterizer. The depth-tested part buffer also drives touch selection.
+function model(canvas,kind,s,sel){
+ const sg=kind==='sgc',rect=canvas.getBoundingClientRect(),w=canvas.width=960,h=canvas.height=Math.max(80,Math.round(960*rect.height/Math.max(1,rect.width))),ctx=canvas.getContext('2d'),img=ctx.createImageData(w,h),pixels=new Uint32Array(img.data.buffer),depth=new Float32Array(w*h).fill(-Infinity),ids=new Uint8Array(w*h),keys=['','push','torque','plus','str','m','ap','advance','rot','open','grip'];
+ const {sin,cos,PI}=Math,T=2*PI,white=0xe5edf9,steel=0xa5b7cc,dark=0x273458,violet=0x503f94,ice=0xbdcee9;
+
+ let part,roll=0,dx=-s.push*1.6;
+ function project([x,y,z]){
+  const Y=1.14*(y*cos(roll)-z*sin(roll)),Z=1.14*(y*sin(roll)+z*cos(roll));
+  return [480+(sg?5.19:2.795)*(x+dx-.12*Z),h/2-(sg?5.19:2.795)*(.81*Y-.586*Z),.586*Y+.81*Z+.1*x]
+ }
+ function tri(a,b,c,color){
+  let [x,y,z]=a,u=b[0]-x,v=b[1]-y,l=b[2]-z,r=c[0]-x,t=c[1]-y,m=c[2]-z,D=u*t-v*r;
+  if(Math.abs(D)<.001)return;
+  let A=v*m-l*t,B=l*r-u*m,f=.81+.34*Math.sign(D)*(-.32*A-.78*B+.46*D)/Math.hypot(A,B,D);
+  let hot=keys[part]===sel?1:0;
+  const rgb=0xff000000|Math.min(255,(color>>16)*f+hot*6)|Math.min(255,((color>>8)&255)*f+hot*14)<<8|Math.min(255,(color&255)*f+hot*20)<<16;
+  const x0=Math.max(0,Math.ceil(Math.min(x,x+u,x+r))),x1=Math.min(w-1,Math.max(x,x+u,x+r)),y1=Math.min(h-1,Math.max(y,y+v,y+t));
+  for(let j=Math.max(0,Math.ceil(Math.min(y,y+v,y+t)));j<=y1;j++)for(let i=x0;i<=x1;i++){
+   let e=((i-x)*t-(j-y)*r)/D,g=((j-y)*u-(i-x)*v)/D,k=j*w+i;
+   if(e<-.0001||g<-.0001||e+g>1.0001)continue;
+   let d=z+l*e+m*g;if(d>depth[k]){depth[k]=d;pixels[k]=rgb;ids[k]=part}
+  }
+ }
+ function mesh(rings,col){
+  let prev;
+  for(let ring of rings){
+   let row=ring.map(project);
+   if(prev)row.forEach((a,i)=>{let j=(i+1)%row.length;tri(a,row[j],prev[i],col);tri(prev[i],row[j],prev[j],col)});
+   prev=row
+  }
+ }
+ function tube(a,b,r,col,r2=r,n=36){
+  let d=b.map((v,i)=>v-a[i]),norm=q=>q.map(v=>v/Math.hypot(...q)),cross=([x,y,z],[X,Y,Z])=>[y*Z-z*Y,z*X-x*Z,x*Y-y*X];
+  d=norm(d);let U=norm(cross(d,Math.abs(d[0])>.9?[0,1,0]:[1,0,0])),V=cross(d,U);
+  mesh([[a,0],[a,r],[b,r2],[b,0]].map(([p,R])=>Array.from({length:n},(_,j)=>p.map((v,i)=>v+R*(U[i]*cos(T*j/n)+V[i]*sin(T*j/n))))),col)
+ }
+ const shaft=(a,b,r,c,r2=r)=>tube([a,0,0],[b,0,0],r,c,r2);
+ function shell(rows,c){
+  let power=v=>Math.sign(v)*Math.pow(Math.abs(v),.48);
+  mesh([ [rows[0][0],0,0],...rows,[rows.at(-1)[0],0,0] ].map(([x,y,z])=>Array.from({length:48},(_,i)=>[x,y*power(cos(T*i/48)),z*power(sin(T*i/48))])),c)
+ }
+ function knob(x,top,r,angle,base){
+  const P=(l,u=0,v=0)=>top?[x+1.14*u,l,v]:[x+1.14*u,v,l],rod=(a,b,R,c,S=R)=>tube(P(a),P(b),R,c,S);
+  rod(base-4,base+3,r*.69,steel);rod(base+2,base+7,r,white);rod(base+7,base+8,r,ice,r*.89);rod(base+8,base+8.6,r*.84,keys[part]===sel?0x246ca6:violet);
+  for(let i=0;i<20;i++){
+   let a=i*T/20+angle,U=cos(a)*r,V=sin(a)*r;
+   tube(P(base+3,U,V),P(base+6.6,U,V),.78,ice,.78,8)
+  }
+  const Q=(u,v)=>P(base+9,u*cos(angle)-v*sin(angle),u*sin(angle)+v*cos(angle));
+  tube(Q(-r*.9,0),Q(r*.9,0),1.65,white);tube(Q(r*.49,0),Q(r*.88,0),1.72,0xffb344)
+ }
+ if(sg){
+  roll=-R(s.torque);part=1;shaft(-139,-54,3.4,steel);shaft(-64,-49,4,ice,8);
+  part=2;shell([[-56,13,13],[-54,16,16],[-50,17,17],[35,17,17],[39,15,15],[40,13,13]],white);
+  shell([[-50,17.15,17.15],[-48,17.15,17.15]],steel);
+  tube([-47,0,17],[35,0,17],.48,steel);tube([-39,-8,16],[-26,-8,16],2.2,violet);
+  for(let x of [-41,-33,-25,-17])tube([x,5,16],[x,5,17.3],1.1,dark);
+  part=1;shaft(40,63,6,ice);shaft(61,66,7,dark);shaft(66,155,2,steel);
+  tube([53,2,0],[53,15,0],3,white);tube([53,13,0],[53,17,0],4,ice);
+  part=3;knob(12,true,15,s.plus*.085,17);
+ }else{
+  dx-=s.str*1.4;part=4;shaft(-200,-130,2,steel);
+  shell([[-132,14,14],[-129,17,17],[-125,18,18],[-61,18,18],[-57,16,16],[-56,14,14]],white);
+  tube([-130,0,18],[-59,0,18],.55,steel);shaft(-56,-39,8,ice,5);shaft(-39,42,3,steel);
+  part=6;knob(-77,true,13,s.ap*.06,18);
+  part=5;knob(-106,false,15,-s.m*.06,18);
+  dx-=(s.advance-15)*1.23;roll=-R(s.rot);
+  part=7;shaft(2,49,6,white,8);shaft(3,7,6.5,steel);tube([10,0,3],[10,0,10],3.7,dark);
+  part=8;shell([[32,7,7],[49,10,9],[91,19,13],[103,18,13],[109,14,12]],white);
+  const plate=[[51,-6,10],[51,5,10],[92,15,14],[94,-13,14]].map(project);
+  tri(plate[0],plate[1],plate[2],violet);tri(plate[0],plate[2],plate[3],violet);
+  for(let y of [-6,7])tube([55,0,11],[89,y,14.5],1.35,steel);
+  for(let x of [54,71,89,101])for(let i of [-1,1])tube([x,i*(x*.16),5],[x,i*(x*.16),14],1.4,dark);
+  part=10;
+  for(let z of [-4,4]){
+   const off=gr[z<0?0:1]?9:0;
+   tube([91,14,z],[117-off,27-off*.5,z],3,ice);
+   tube([113-off,25-off*.5,z],[119-off,28-off*.5,z],4,sel==='grip'?0x2489a8:violet)
+  }
+  part=8;
+  tube([97,-15,0],[120,-19,0],2.4,steel);tube([119,-19,0],[124,-20,0],3,white);
+  shaft(106,111,14,violet);
+  part=9;roll+=R(s.open);shaft(111,132,13,0xfff5dc);shaft(132,143,7,white);shaft(143,148,4,steel,1);
+  for(let i=0;i<18;i++){let y=13*cos(i*T/18),z=13*sin(i*T/18);tube([113,y,z],[130,y,z],1,i?0xdecfb8:violet,1,8)}
+ }
+ ctx.putImageData(img,0,0);
+ canvas.onclick=e=>{
+  const b=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)*w/b.width),y=Math.floor((e.clientY-b.top)*h/b.height);
+  let id=keys[ids[y*w+x]]||(sg?'plus':'m');
+  canvas.closest('.handle-card').querySelector('[data-handle="'+id+'"]').click()
+ }
+}
+function renderDevices(box,selected){
+ const deck=document.createElement('div');deck.className='handle-deck';
+ for(const [kind,device] of Object.entries(handleSchema)){
+  const card=document.createElement('section');card.className='handle-card';card.setAttribute('aria-label',device.title+' 手元の3D模式図');
+  card.innerHTML='<div class="handle-figure"><button class="handle-name" type="button">'+device.title+'</button><span class="handle-order">'+device.caption+'</span><canvas id="device-'+kind+'" aria-hidden="true"></canvas></div><div class="device-setting" data-device-setting="'+kind+'" hidden></div>';
+  const figure=card.firstElementChild;
+  const options=document.createElement('div');options.className='handle-options';
+  figure.after(options);
+  for(const [id,caption,x,group] of device.parts){
+   const b=document.createElement('button');b.type='button';b.className='device-hit';b.dataset.handle=id;b.dataset.handlePosition=x;b.style.left=x+'%';b.style.setProperty('--hitWidth',kind==='sgc'?'24%':'16.4%');b.setAttribute('aria-label',device.title+' '+caption);b.setAttribute('aria-pressed',String(id===selected));b.innerHTML='<span>'+caption+'</span>';
+   b.onclick=()=>{activeGroup=group;activeParameter[group]=id;renderControls();draw();const hit=document.querySelector('[data-handle-position="'+x+'"][data-handle="'+id+'"]');hit?.focus({preventScroll:true});const slot=deviceSlots[kind];if(slot&&slot.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom)box.scrollTop+=slot.getBoundingClientRect().bottom-box.getBoundingClientRect().bottom+4};
+   options.append(b);
+  }
+  figure.querySelector('.handle-name').onclick=()=>card.querySelector('[data-handle="'+device.initial+'"]').click();
+  figure.addEventListener('click',e=>{if(!e.target.closest('button,canvas')&&!device.parts.some(p=>p[0]===selected))card.querySelector('[data-handle="'+device.initial+'"]').click()});
+  deck.append(card);deviceSlots[kind]=card.lastElementChild;
+ }
+ box.append(deck);
+ return deviceSlots[handleSchema.sgc.parts.some(p=>p[0]===selected)?'sgc':'cds'];
+}
+function updateHandleIndicators(){
+ const sel=activeGroup===5?"grip":activeHandle()?(activeParameter[activeGroup]||defs[activeGroup][1][0][0]):null;
+ for(const k of Object.keys(handleSchema)){
+  const svg=$('device-'+k);if(!svg)continue;
+  const key=(k==="sgc"?[sel,s.push,s.torque,s.plus]:[sel,s.push,s.advance,s.str,s.rot,s.open,s.m,s.ap,...gr]).concat(svg.clientWidth,svg.clientHeight).join(':');
+  if(svg.dataset.drawn!==key){model(svg,k,s,sel);svg.dataset.drawn=key}
+ }
+}
+// Illustrative numerical solutions, never used to drive the shaft automatically.
+const alignmentExamples=[
+ {p:4,torque:-21,plus:10,push:-5,m:4,ap:1,advance:15},
+ {p:8,torque:-39,plus:10,push:-3,m:1,ap:-6,advance:15},
+ {p:12,torque:-55,plus:6,push:-2,m:0,ap:-9,advance:16}
+];
+const comparisonExamples=[
+ alignmentExamples,
+ [[-3,14,-5,3,4,13],[-21,11,-5,3,0,14],[-38,8,-4,3,-4,16]],
+ [[-13,13,-4,-1,7,15],[-31,9,-4,-1,2,16],[-48,5,-2,-1,-1,17]]
+].map((arr,experiment)=>arr.map((row,i)=>{
+ if(!experiment)return row;
+ const [torque,plus,push,m,ap,advance]=row;
+ return {experiment,p:4*(i+1),torque,plus,push,m,ap,advance}
+}));
+function alignmentPanel(box){
+ const opts=document.createElement('div');opts.className='control-options';
+ const title=document.createElement('div');title.className='example-title';
+ title.textContent='仮説比較 · 手元設定を維持（実機の仕様は未確認）';
+ box.append(title,opts);
+ ['基準','卵円窩 前4 mm','屈曲面 前15°'].forEach((name,i)=>{
+  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',String(s.experiment===i));
+  if(s.experiment===i)b.style.background='#31576a';
+  b.onclick=()=>{set({experiment:i});renderControls();draw()};opts.append(b)
+ });
+ const panel=document.createElement('div');
+ panel.innerHTML='<div class="example-title">A2/P2 中央の計算例 · 手元設定も変更</div><div class="control-options"></div><div id="exampleState"></div>';
+ for(const v of comparisonExamples[s.experiment]){
+  const b=document.createElement('button');b.textContent='後方 +'+v.p;
+  b.onclick=()=>{activeParameter[0]='p';preset(v)};
+  panel.querySelector('.control-options').append(b)
+ }
+ box.append(panel)
+}
+let ctMode=1,ctFaces,ctCenters=[];
+const ctColors=[[238,134,130],[243,156,126],[104,174,225],[119,152,244],[255,204,96]];
+function getCT(){
+ if(ctFaces)return ctFaces;
+ const saved=faces;faces=[];
+ ctSurfaces.forEach(([coords,index],j)=>{
+  const pts=[];
+  for(let i=0;i<coords.length;i+=3)pts.push(coords.slice(i,i+3).map(v=>v/100))
+  ctCenters.push(M(pts.reduce((a,b)=>A(a,b),[0,0,0]),1/pts.length));
+  for(let i=0;i<index.length;i+=3){
+   face(index.slice(i,i+3).map(k=>pts[k]),ctColors[j],j===4?.42:.31,'wall');
+   faces.at(-1).ct=j
+  }
+ });
+ prepareWalls();ctFaces=faces;faces=saved;return ctFaces
+}
+function ctPanel(box){
+ const opts=document.createElement('div');opts.className='control-options';
+ ['操作モデル','CT平均','重ね合わせ'].forEach((name,i)=>{
+  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',i===ctMode);
+  if(i===ctMode)b.style.background='#255266';
+  b.onclick=()=>{ctMode=i;renderControls();draw()};opts.append(b)
+ });
+ box.append(opts);
+ const text=document.createElement('div');text.className='ct-info';
+ text.innerHTML='<strong>僧帽弁と大動脈弁の位置関係</strong><br>中心間距離　操作・CTともに約24.8 mm<br>面の角度　操作・CTともに約129.5°<br>弁輪の高さは中隔との位置関係に合わせて補正。<br>赤は左心系、青は右心系、黄は大動脈。重ね合わせでは水色がCT。<br>TEEのLVOTで両弁を比較。弁尖・卵円窩・IVCはCT平均に含みません。手元設定は保持されます。';
+ box.append(text)
+}
+function renderControls(){
+ $('groups').innerHTML='';displayedGroups.forEach(([i,name])=>{const b=document.createElement('button');b.textContent=i===4?(imageMode==='tee'?'TEE設定':'3D表示'):name;b.setAttribute('role','tab');b.setAttribute('aria-selected',i===1?activeHandle():i===activeGroup);b.onclick=()=>{if(i===6&&activeGroup!==6){teeIndex=1;clearFocus();camMode='3d';yaw=0;pitch=0;zoom=1.12;$('camera').value=camMode}activeGroup=i===1?lastHandle:i;$('controls').scrollTop=0;if(i!==4){const phase=i===0?'tsp':'steer';if(mode!==phase){mode=phase;$('phase').value=mode;teeIndex=i===6?1:0;updatePlaneOptions()}}syncViewer()};$('groups').append(b)});
+ const box=$('controls');box.innerHTML='';inputs={};deviceSlots={};
+ if(activeGroup===6){ctPanel(box);return}
+ if(activeHandle())lastHandle=activeGroup;
+ if(activeGroup===5){const slot=renderDevices(box,'grip');slot.hidden=false;slot.innerHTML='<div class="grip-buttons"><button id="g1"></button><button id="g2"></button><button id="up">両方 ↑</button><button id="down">両方 ↓</button></div>';for(const [id,fn] of [['g1',()=>gr[0]=!gr[0]],['g2',()=>gr[1]=!gr[1]],['up',()=>gr=[false,false]],['down',()=>gr=[true,true]]])if($(id))$(id).onclick=()=>{fn();draw()};draw();return;}
+ const display=activeGroup===4,tee=imageMode==='tee';
+ if(display&&tee){
+  const choices=document.createElement('div');choices.className='tee-choices';
+  for(const wide of [false,true]){
+   const b=document.createElement('button');b.textContent=wide?'全体':mode==='tsp'?'心房中隔中心':'左房・僧帽弁中心';
+   b.setAttribute('aria-pressed',wide===teeWide);b.onclick=()=>{teeWide=wide;renderControls();draw()};choices.append(b)
+  }
+  box.append(choices);
+  if(mode==='tsp')return;
+ }
+ const ds=defs[activeGroup][1].filter(([id])=>!display||(tee?id!=='opacity':id==='opacity'));
+ const selected=display?(tee?(teeIndex?'apoff':'ml'):'opacity'):activeParameter[activeGroup]||ds[0][0];
+ const isHandle=activeHandle();
+ let target=box;
+ if(isHandle){target=renderDevices(box,selected);target.hidden=false}
+ else{
+  const opts=document.createElement('div');opts.className='control-options';
+  if(ds.length>1)for(const [id] of ds){
+   const b=document.createElement('button');b.type='button';b.textContent=shortNames[id];
+   b.setAttribute('aria-pressed',id===selected);
+   b.onclick=()=>{if(display&&tee){teeIndex=id==='ml'?0:1;$('teeplane').value=teeIndex}else activeParameter[activeGroup]=id;renderControls();draw()};opts.append(b);
+  }box.append(opts);
+ }
+ updateHandleIndicators();
+ const [id,label,min,max,,unit]=ds.find(d=>d[0]===selected),row=document.createElement('div');
+ const ends=isHandle?handleText[id].slice(0,2):[min+unit,max+unit];
+ row.innerHTML=`<div class="control-value"><label for="${id}">${label}</label><output for="${id}">${s[id]}${unit}</output></div><input id="${id}" type="range" min="${min}" max="${max}" value="${s[id]}"><div class="endpoints"><span>${ends[0]}</span><span>${ends[1]}</span></div>`;
+ target.append(row);
+ const i=row.querySelector('input'),o=row.querySelector('output');inputs[id]={i,o,unit};
+ if(['push','advance','str'].includes(id))i.dir='rtl';
+ i.oninput=()=>{s[id]=+i.value;o.textContent=s[id]+unit;draw()};
+ if(['si','p','push','plus','torque','m','ap'].includes(id)){
+  const hint=document.createElement('div');hint.id='motionHint';hint.dataset.control=id;target.append(hint)
+ }else if(isHandle){const note=document.createElement('p');note.className='device-help';note.textContent=handleText[id][2];target.append(note)}
+ if(activeGroup===0)alignmentPanel(box);
+ if(display&&!tee){const tools=document.createElement('div');tools.className='display-toggles';for(const [name,read,toggle] of [['心臓壁',()=>wall,()=>wall=!wall],['TEE面',()=>planesOn,()=>planesOn=!planesOn],['局所軸',()=>axes,()=>axes=!axes],['ラベル',()=>labels,()=>labels=!labels]]){const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',read());b.onclick=()=>{toggle();b.setAttribute('aria-pressed',read());draw()};tools.append(b)}box.append(tools)}
+}
+function syncViewer(){const tee=imageMode==='tee',ct=activeGroup===6;document.body.classList.toggle('ctmode',ct);if(ct)updatePlaneOptions();const rootOption=document.querySelector('option[value=sinus]');if(rootOption)rootOption.disabled=ct;$('stage').hidden=tee;$('echoes').hidden=!tee;$('camera').hidden=tee;$('teeplane').hidden=!tee;$('track').hidden=!tee;$('phase').hidden=ct;$('track').hidden=ct||!tee||mode==='tsp';$('show3d').setAttribute('aria-selected',!tee);$('showtee').setAttribute('aria-selected',tee);renderControls();draw()}
 const col={sg:[66,132,220],ss:[132,216,235],clip:[239,195,104],gr:[220,230,238],sept:[172,145,197],ao:[188,82,91],leaf:[230,176,154]};
 function face(ps,c,a=1,kind='tissue'){faces.push({ps,c,a,kind})}function surf(fn,nu,nv,c,a=1,kind='tissue'){for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=fn(i/nu,j/nv),q=fn((i+1)/nu,j/nv),v=fn(i/nu,(j+1)/nv),w=fn((i+1)/nu,(j+1)/nv);face([p,q,w],c,a,kind);face([p,w,v],c,a,kind)}}
-function tube(ps,r,c,kind='device',a=1){ps=ps.filter((p,i)=>!i||Math.hypot(...S(p,ps[i-1]))>1e-8);if(ps.length<2)return;const rr=ps.map((p,i)=>{const t=N(S(ps[Math.min(i+1,ps.length-1)],ps[Math.max(0,i-1)])),u=N(C(t,Math.abs(t[2])>.8?[0,1,0]:[0,0,1])),v=C(t,u);return Array.from({length:10},(_,j)=>A(p,A(M(u,r*Math.cos(j*PI/5)),M(v,r*Math.sin(j*PI/5)))))});for(let i=0;i<rr.length-1;i++)for(let j=0;j<10;j++){const k=(j+1)%10;face([rr[i][j],rr[i+1][j],rr[i+1][k]],c,a,kind);face([rr[i][j],rr[i+1][k],rr[i][k]],c,a,kind)}}
+function tube(ps,r,c,kind='device',a=1,guide=null){ps=ps.filter((p,i)=>!i||Math.hypot(...S(p,ps[i-1]))>1e-8);if(ps.length<2)return;const axes=ps.map((p,i)=>N(S(ps[Math.min(i+1,ps.length-1)],ps[Math.max(0,i-1)])));
+ const normals=[];
+ if(guide){
+  // Seed from the true concave normal at the distal tip. Carry it back to the IVC.
+  const anchor=accessPath(guide).length-1;
+  axes[anchor]=guide.t0;
+  axes[anchor+guide.entry.ps.length-1]=guide.entry.end.t;
+  axes[axes.length-2]=guide.sg.end.t;
+  normals[ps.length-1]=guide.sg.end.u;
+  for(let i=ps.length-2;i>=0;i--)normals[i]=N(transport(normals[i+1],axes[i+1],axes[i]))
+ }else{
+  normals[0]=N(C(axes[0],Math.abs(axes[0][2])>.8?[0,1,0]:[0,0,1]));
+  for(let i=1;i<ps.length;i++)normals[i]=N(transport(normals[i-1],axes[i-1],axes[i]))
+ }
+ const rr=ps.map((p,i)=>{
+ const t=axes[i],u=normals[i],v=C(t,u);
+ const n=guide?24:10;
+ return Array.from({length:n},(_,j)=>{
+  const angle=(j-(guide ? .5 : 0))*2*PI/n;
+  return A(p,A(M(u,r*Math.cos(angle)),M(v,r*Math.sin(angle))))
+ })
+});
+const n=rr[0].length;
+for(let i=0;i<rr.length-1;i++)for(let j=0;j<n;j++){
+ const k=(j+1)%n,color=guide&&j===0?[124,251,255]:c;
+ face([rr[i][j],rr[i+1][j],rr[i+1][k]],color,a,kind);
+ face([rr[i][j],rr[i+1][k],rr[i][k]],color,a,kind)
+}}
 function ell(p,r,c,a,kind){surf((u,v)=>{const x=u*2*PI,y=v*PI;return A(p,[r[0]*Math.sin(y)*Math.cos(x),r[1]*Math.sin(y)*Math.sin(x),r[2]*Math.cos(y)])},28,18,c,a,kind)}
-function build(){faces=[];ell([-5,4,30],[35,30,34],[165,105,124],.13,'wall');ell([-3,1,-29],[25,21,32],[150,100,110],.14,'wall');ell(A(F,M(RA,18)),[19,24,30],[155,110,140],.16,'wall');surf((u,v)=>fossa(26*v*Math.sin(u*2*PI),21*v*Math.cos(u*2*PI)),36,8,col.sept,1,'sept');surf((u,v)=>A(fossa(17*v*Math.sin(u*2*PI),13*v*Math.cos(u*2*PI)),M(RA,-.4)),36,8,[205,181,226],1,'fossa');const center=A(F,M(RA,18));for(let sign of [-1,1])tube([A(center,M(Sup,sign*20)),A(center,M(Sup,sign*43))],8,[142,116,164],sign>0?'svc':'ivc',.45);surf((u,v)=>{const a=u*2*PI,z=2+53*v,r=9.5+1.7*Math.sin(v*2*PI);return[7+.2*(z-2)+r*Math.cos(a),-23-.12*(z-2)+r*Math.sin(a),z]},36,20,col.ao,1,'ao');tube(Array.from({length:61},(_,i)=>{const a=i*2*PI/60;return[22*Math.cos(a),15*Math.sin(a),2*Math.sin(a)**2]}),.9,[198,130,124],'annulus');for(let side of [-1,1])surf((u,v)=>{const a=u*PI,p=mix([22*Math.cos(a),side*15*Math.sin(a),2*Math.sin(a)**2],[22*Math.cos(a),1.8*Math.sin(a),-4*Math.sin(a)],v);p[2]-=2*Math.sin(a)*Math.sin(PI*v);return p},36,10,side<0?col.leaf:[201,140,130],1,'leaflet');tube(Array.from({length:41},(_,i)=>{const a=i*PI/40;return[22*Math.cos(a),1.8*Math.sin(a),-4*Math.sin(a)]}),.32,[247,220,178],'coaptation');anatomy=faces.slice()}build();
+// Smoothed voxel unions. Coordinates are stored in hundredths of a millimetre.
+function chambers(){
+ heartWalls.forEach(([coords,index],side)=>{
+  const points=[];
+  for(let i=0;i<coords.length;i+=3)points.push([coords[i]/100,coords[i+1]/100,coords[i+2]/100])
+  for(let i=0;i<index.length;i+=3){
+   const tri=[points[index[i]],points[index[i+1]],points[index[i+2]]];
+   const z=(tri[0][2]+tri[1][2]+tri[2][2])/3;
+   const weight=cl((z+10)/30,0,1);
+   const color=side?mix([81,144,191],[109,172,220],weight):mix([208,101,117],[225,135,148],weight);
+   face(tri,color,.245-.065*weight,'wall')
+  }
+ })
+}
+let builtOffset;
+function build(){
+ builtOffset=foOffset(s);
+ faces=[];
+ chambers();
+ surf((u,v)=>fossa(23*v*Math.sin(u*2*PI),19*v*Math.cos(u*2*PI)),36,8,col.sept,.4,'sept');
+ surf((u,v)=>A(fossa(17*v*Math.sin(u*2*PI),13*v*Math.cos(u*2*PI)+builtOffset),M(RA,-.45)),36,8,[205,181,226],.65,'fossa');
+ // Landing curve on both shapes, not a detached line from their centers.
+ surf(materialCurtain,28,5,[217,169,102],1,'curtain');
+ const seam=sinusPhase-sector/2;
+ surf((u,v)=>sinusPoint(seam+u*2*PI,v),72,28,col.ao,.63,'ao');
+ for(let j=0;j<3;j++)surf((u,v)=>{
+  const a=seam+(j+u)*sector,b=seam+(j+(u<.5?0:1))*sector;
+  const edge=Math.abs(2*u-1),z=19*edge**2;
+  const hinge=sinusPoint(a,z/23);
+  const margin=aoArc(A(aoBase,M(aoDir,9+10*edge**2)),sinusRadius(b,19/23)*edge,b);
+  return A(mix(hinge,margin,v),M(aoDir,-2*Math.sin(PI*v)*(1-edge)))
+ },32,12,[239,176,151],.91,'cusp');
+ tube(Array.from({length:73},(_,i)=>sinusPoint(seam+i*2*PI/72,0)),.45,[243,146,144],'ao-ann');
+ surf((u,v)=>ascendingPoint(seam+u*2*PI,v),72,20,col.ao,.63,'ao-asc');
+ tube(Array.from({length:81},(_,i)=>mvHinge(i*2*PI/80)),.68,[220,137,136],'annulus');
+ for(const side of [-1,1])surf((u,v)=>leaflet(side,u,v),80,16,side<0?[244,184,151]:[224,149,133],1,'leaflet');
+ tube(Array.from({length:81},(_,i)=>A(mvEdge(i/80),[0,0,.18])),.24,[136,67,62],'coaptation');
+ prepareWalls();anatomy=faces.slice();
+}build();
 function plane(name,angle,o,x,y,color,left,right,top,bottom){return{name,angle,o,x:N(x),y:N(y),n:N(C(x,y)),color,left,right,top,bottom}}
-function getPlanes(){if(mode==='tsp'){const p=geo.punct,dx=N([p[0],p[1],0]);return[plane('Bicaval','90–120°',fossa(0,s.p),Sup,RA,'#80b0fa','IVC / Inferior','SVC / Superior','LA','RA'),plane('Basal SAX','30–60°',fossa(s.si,0),M(Post,-1),RA,'#edba75','Posterior','Anterior / Ao','LA','RA'),plane('Four chamber','0–20°',M(p,.5),M(dx,-1),[0,0,-1],'#99d6b1','RA側','LA側','Atria','Ventricles')]}const x=track?geo.hub[0]:0,y=track?geo.hub[1]:1.8;return[plane('Intercommissural','60–90°',[0,y+s.ml,12],[-1,0,0],[0,0,-1],'#80b0fa','Medial','Lateral','LA','LV'),plane('LVOT / LAX','120–150°',[x+s.apoff,0,12],[0,-1,0],[0,0,-1],'#edba75','Posterior','Anterior','LA','LV')]}
-function cam(p){const [x,y,z]=S(p,[0,0,20]),xx=x*Math.cos(yaw)+y*Math.sin(yaw),yy=-x*Math.sin(yaw)+y*Math.cos(yaw);return[xx,z*Math.cos(pitch)-yy*Math.sin(pitch),yy*Math.cos(pitch)+z*Math.sin(pitch)]}function project(p){const [x,y,z]=cam(p),f=185/(185-z);return[W/2+x*K*f,H/2-y*K*f,z]}function shade(f){const n=N(C(S(f.ps[1],f.ps[0]),S(f.ps[2],f.ps[0]))),v=cam(A(n,[0,0,20])),b=.42+.58*Math.abs(D(v,N([-.4,.7,.8])));return f.c.map(x=>Math.min(255,x*b+8)/255)}const depth=f=>f.ps.reduce((v,p)=>v+cam(p)[2],0)/f.ps.length;
+function getPlanes(){if(mode==='tsp'){const p=geo.punct,dx=N([p[0],p[1],0]);return[plane('Bicaval','90–120°',fossa(0,s.p+foOffset(s)),Sup,RA,'#80b0fa','IVC / Inferior','SVC / Superior','LA','RA'),plane('Basal SAX','30–60°',fossa(s.si,foOffset(s)),M(Post,-1),RA,'#edba75','Posterior','Anterior / Ao','LA','RA'),plane('Four chamber','0–20°',M(p,.5),M(dx,-1),[0,0,-1],'#99d6b1','RA側','LA側','Atria','Ventricles')]}const center=track?geo.hub:mvEdge(.5),y=center[1];
+ const delta=S(aoBase,center),long=Math.hypot(delta[0],delta[1])>.1?N([delta[0],delta[1],0]):[0,-1,0];
+ const medial=[-long[1],long[0],0];
+ return[plane('Intercommissural','60–90°',[0,y+s.ml,12],[-1,0,0],[0,0,-1],'#80b0fa','Medial','Lateral','LA','LV'),plane('LVOT / LAX','弁輪中心を基準',A(center,M(medial,s.apoff)),long,[0,0,-1],'#edba75','Posterior','Anterior','LA','LV')]}
+function basis(){
+ const b=camPresets[camMode]||{r:[1,0,0],u:[0,0,1],d:[0,1,0]};
+ const r=A(M(b.r,Math.cos(yaw)),M(b.d,Math.sin(yaw)));
+ const d=A(M(b.r,-Math.sin(yaw)),M(b.d,Math.cos(yaw)));
+ return {r,u:A(M(b.u,Math.cos(pitch)),M(d,-Math.sin(pitch))),d:A(M(d,Math.cos(pitch)),M(b.u,Math.sin(pitch)))};
+}
+let panX=0,panY=0,focusState=null,cameraCenter=[11,-7,6];let cameraBasis;
+function cam(p){const v=S(p,cameraCenter),b=cameraBasis||basis();return[D(v,b.r),D(v,b.u),D(v,b.d)]}
+function projectionW(z){return camMode==='body-cranial'||camMode==='body-caudal'?1:1-z/185}
+function project(p){const [x,y,z]=cam(p),f=1/projectionW(z);return[W/2+panX+x*K*f,H/2+panY-y*K*f,z]}
+function shade(f){const n=f.normal??=N(C(S(f.ps[1],f.ps[0]),S(f.ps[2],f.ps[0]))),v=cam(A(n,cameraCenter)),b=.42+.58*Math.abs(D(v,N([-.4,.7,.8])));return f.c.map(x=>Math.min(255,x*b+8)/255)}const depth=f=>D(f.center??=M(A(A(f.ps[0],f.ps[1]),f.ps[2]),1/3),cameraBasis.d);
 let gl,program,buf,pa,ca;try{gl=gc.getContext('webgl',{alpha:false,antialias:true,depth:true})}catch{}if(gl){function shader(t,src){const sh=gl.createShader(t);gl.shaderSource(sh,src);gl.compileShader(sh);return sh}program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,'attribute vec4 p;attribute vec4 c;varying vec4 v;void main(){gl_Position=p;v=c;}'));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec4 v;void main(){gl_FragColor=v;}'));gl.linkProgram(program);if(gl.getProgramParameter(program,gl.LINK_STATUS)){gl.useProgram(program);buf=gl.createBuffer();pa=gl.getAttribLocation(program,'p');ca=gl.getAttribLocation(program,'c')}else gl=null}
-function gpu(fs){const arr=[];for(const f of fs){const c=shade(f);for(const p of f.ps){const [x,y,z]=cam(p);arr.push(x*K*2/W,y*K*2/H,-z/200,1-z/185,...c,f.a)}}gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(pa);gl.enableVertexAttribArray(ca);gl.vertexAttribPointer(pa,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(ca,4,gl.FLOAT,false,32,16);gl.drawArrays(gl.TRIANGLES,0,arr.length/8)}
-function mark(p,t,c='#dce7f2'){marks.push({p,t,c})}function line(a,b,c,dash=[],width=1.5){lines.push({a,b,c,dash,width})}
-function render3d(){const b=oc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width||600;H=b.height||400;if(oc.width!==Math.round(W*d)||oc.height!==Math.round(H*d)){oc.width=Math.round(W*d);oc.height=Math.round(H*d);gc.width=oc.width;gc.height=oc.height}ctx.setTransform(d,0,0,d,0,0);K=Math.min(W/120,H/115)*zoom;ctx.clearRect(0,0,W,H);if(gl){gl.viewport(0,0,gc.width,gc.height);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.clearColor(.04,.065,.095,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.BLEND);gpu(faces.filter(f=>f.a>=.99));gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gpu(faces.filter(f=>f.a<.99).sort((a,b)=>depth(a)-depth(b)));gl.depthMask(true)}else{ctx.fillStyle='#0a111b';ctx.fillRect(0,0,W,H);for(const f of faces.slice().sort((a,b)=>depth(a)-depth(b))){ctx.beginPath();f.ps.forEach((p,i)=>{const q=project(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.fillStyle=`rgba(${shade(f).map(v=>Math.round(v*255)).join(',')},${f.a})`;ctx.fill()}}for(const l of lines){const a=project(l.a),b=project(l.b);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=l.c;ctx.setLineDash(l.dash);ctx.lineWidth=l.width;ctx.stroke();ctx.setLineDash([])}ctx.font='12px system-ui';if(labels)for(const m of marks){const q=project(m.p);ctx.strokeStyle='#0b121c';ctx.lineWidth=3;ctx.strokeText(m.t,q[0]+5,q[1]-4);ctx.fillStyle=m.c;ctx.fillText(m.t,q[0]+5,q[1]-4)}for(const [v,t,c] of [[[1,0,0],'M','#ef9b9b'],[[0,-1,0],'A','#8bdbaf'],[Sup,'S','#8ab8ff']]){const q=cam(A(M(v,25),[0,0,20]));ctx.beginPath();ctx.moveTo(40,H-39);ctx.lineTo(40+q[0],H-39-q[1]);ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=c;ctx.fillText(t,44+q[0],H-41-q[1])}ctx.fillStyle='#9aadc2';ctx.fillText('SGC · SS / DC · Clip',12,20)}
+// Average adjacent normals for smooth chamber silhouettes and view-dependent rim opacity.
+function prepareWalls(){
+ const normals=new Map();
+ for(const f of faces)if(['wall','ao','ao-asc'].includes(f.kind)){
+  const n=C(S(f.ps[1],f.ps[0]),S(f.ps[2],f.ps[0]));
+  f.rim=f.ps.map(p=>{
+   const key=p.map(v=>Math.round(v*1000)).join('/');
+   if(!normals.has(key))normals.set(key,[0,0,0]);
+   const v=normals.get(key);for(let i=0;i<3;i++)v[i]+=n[i];return v
+  })
+ }
+ for(const f of faces)if(f.rim)f.rim=f.rim.map(N)
+}
+const framing={};
+function bodyScale(){
+ const b=camPresets[camMode];
+ if(!framing[camMode]){
+  let x=0,y=0;
+  for(const f of anatomy)for(const p of f.ps){
+   const v=S(p,cameraCenter),k=1/projectionW(D(v,b.d));
+   x=Math.max(x,Math.abs(D(v,b.r))*k);y=Math.max(y,Math.abs(D(v,b.u))*k)
+  }
+  framing[camMode]=[x,y]
+ }
+ const [x,y]=framing[camMode];
+ return Math.min(W/(2*x+8),H/(2*y+8))/1.12
+}
+let vertexData=new Float32Array(0);
+function gpu(fs){
+ const count=fs.length*24;
+ if(vertexData.length<count)vertexData=new Float32Array(count+24000);
+ const arr=vertexData.subarray(0,count),{d,r,u}=cameraBasis;
+ let j=0;
+ for(const f of fs){
+  const c=f.rim?null:shade(f);
+  for(let i=0;i<3;i++){
+   const p=f.ps[i],v=S(p,cameraCenter),x=D(v,r),y=D(v,u),z=D(v,d),w=projectionW(z);
+   arr[j++]=(x*K+panX*w)*2/W;arr[j++]=(y*K-panY*w)*2/H;arr[j++]=-z/200;arr[j++]=w;
+   if(f.rim){
+    const n=f.rim[i],nz=D(n,d),rim=(1-Math.abs(nz))**2;
+    const brightness=(.61+.36*Math.abs(-.36*D(n,r)+.64*D(n,u)+.68*nz)+.21*rim)/255;
+    for(const channel of f.c)arr[j++]=channel*brightness;
+    arr[j++]=f.a*(.68+1.34*rim)
+   }else{arr[j++]=c[0];arr[j++]=c[1];arr[j++]=c[2];arr[j++]=f.a}
+  }
+ }
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(pa);gl.enableVertexAttribArray(ca);gl.vertexAttribPointer(pa,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(ca,4,gl.FLOAT,false,32,16);gl.drawArrays(gl.TRIANGLES,0,arr.length/8)}
+function mark(p,t,c='#dce7f2',lead=false){marks.push({p,t,c,lead})}function line(a,b,c,dash=[],width=1.5){lines.push({a,b,c,dash,width})}
+// Frame the same anatomical extent for all three comparison views.
+function comparisonScale(){
+ const k=camPresets[camMode],b=k||{r:[1,0,0],u:[0,0,1],d:[0,1,0]};
+ let x=0,y=0;
+ for(const f of [...anatomy,...getCT()])for(const p of f.ps){
+  const v=S(p,cameraCenter),factor=1/projectionW(D(v,b.d));
+  x=Math.max(x,Math.abs(D(v,b.r))*factor);y=Math.max(y,Math.abs(D(v,b.u))*factor)
+ }
+ return Math.min(W/(2*x+14),H/(2*y+14))/1.12
+}
+function render3d(){
+ const rootView=camMode==='sinus'&&activeGroup!==6;
+ if(rootView){
+  faces=faces.filter(f=>['ao','ao-ann','cusp'].includes(f.kind));
+  marks=[];lines=[];
+  ['無冠尖洞','左冠尖洞','右冠尖洞'].forEach((name,i)=>mark(sinusPoint(sinusPhase+i*sector,.5),name,'#ffdec3',true));
+ }
+ const b=oc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width||600;H=b.height||400;if(oc.width!==Math.round(W*d)||oc.height!==Math.round(H*d)){oc.width=Math.round(W*d);oc.height=Math.round(H*d);gc.width=oc.width;gc.height=oc.height}ctx.setTransform(d,0,0,d,0,0);cameraBasis=basis();K=(rootView?Math.min(W/46,H/43):focusState?Math.min(W/54,H/49):activeGroup===6?comparisonScale():camPresets[camMode]?bodyScale():Math.min(W/120,H/115))*zoom;updateAxisNote();ctx.clearRect(0,0,W,H);if(gl){gl.viewport(0,0,gc.width,gc.height);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.clearColor(.04,.065,.095,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.BLEND);gpu(faces.filter(f=>f.a>=.99));gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gpu(faces.filter(f=>f.a<.99).sort((a,b)=>depth(a)-depth(b)));gl.depthMask(true)}else{ctx.fillStyle='#0a111b';ctx.fillRect(0,0,W,H);for(const f of faces.slice().sort((a,b)=>depth(a)-depth(b))){ctx.beginPath();f.ps.forEach((p,i)=>{const q=project(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.fillStyle=`rgba(${shade(f).map(v=>Math.round(v*255)).join(',')},${f.a})`;ctx.fill();
+ // Seal antialiasing gaps between opaque triangles in the Canvas fallback.
+ if(f.kind==='leaflet'||f.kind==='curtain'||f.kind==='cusp'){
+  ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=1.15/d;ctx.lineJoin='round';ctx.stroke()
+ }
+}}for(const l of lines){const a=project(l.a),b=project(l.b);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=l.c;ctx.setLineDash(l.dash);ctx.lineWidth=l.width;ctx.stroke();ctx.setLineDash([])}ctx.font='12px system-ui';if(labels){
+ const boxes=[];
+ for(const m of marks){
+  const q=project(m.p),w=ctx.measureText(m.t).width;
+  if(q[0]<0||q[0]>W||q[1]<0||q[1]>H)continue;
+  const candidates=m.t.endsWith('交連')?[[q[0]<W/2?-w-10:10,-17],[q[0]<W/2?-w-10:10,25],[-w-12,-34],[12,40]]:m.lead?[[9,-10],[9,18],[-w-9,-10],[-w-9,18],[20,-25],[-w-20,-25],[17,36],[-w-17,36]]:[[5,-4],[5,14],[-w-5,14]];
+  let fit;
+  for(const [dx,dy] of candidates){
+   const x=cl(q[0]+dx,3,Math.max(3,W-w-3)),y=cl(q[1]+dy,37,Math.max(37,H-4));
+   const b=[x-4,y-13,x+w+4,y+4];
+   if(boxes.some(k=>b[0]<k[2]&&b[2]>k[0]&&b[1]<k[3]&&b[3]>k[1]))continue;
+   fit=[x,y];boxes.push(b);break;
+  }
+  if(!fit)continue;
+  const [x,y]=fit;
+  if(m.lead){
+   ctx.strokeStyle=m.c;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(cl(q[0],x-2,x+w+2),y-5);ctx.stroke();
+   ctx.fillStyle=m.c;ctx.beginPath();ctx.arc(q[0],q[1],1.7,0,2*PI);ctx.fill();
+  }
+  ctx.strokeStyle='#0b121c';ctx.lineWidth=3;ctx.strokeText(m.t,x,y);ctx.fillStyle=m.c;ctx.fillText(m.t,x,y);
+ }
+}for(const [v,t,c] of [[Right,'右','#ef9b9b'],[Anterior,'前','#8bdbaf'],[Head,'頭','#8ab8ff']]){
+ const q=cam(A(M(v,27),cameraCenter)),x=38,y=H-36;
+ const len=Math.hypot(q[0],q[1]);ctx.beginPath();ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=2;
+ if(len>5){ctx.moveTo(x,y);ctx.lineTo(x+q[0],y-q[1]);ctx.stroke();ctx.fillText(t,x+q[0]+2,y-q[1]-2)}
+ else {ctx.arc(x,y,3,0,2*PI);ctx.stroke();if(q[2]>0){ctx.beginPath();ctx.arc(x,y,1,0,2*PI);ctx.fill()}else{ctx.beginPath();ctx.moveTo(x-2,y-2);ctx.lineTo(x+2,y+2);ctx.moveTo(x-2,y+2);ctx.lineTo(x+2,y-2);ctx.stroke()}}
+ }}
+function updateAxisNote(){
+ const fixed=camPresets[camMode],turned=Math.abs(yaw)+Math.abs(pitch)>.03;
+ const next=focusState&&pitch===PI/2&&!yaw?'左房側から｜上が大動脈側':fixed?(turned?'患者軸・回転中（右・前・頭の矢印）':fixed.note):'弁の局所視点（矢印は患者軸）';
+ const n=$('axis-note');if(activeGroup===6){n.dataset.last='ct';n.textContent=['操作モデル','CT平均 · 6例','水色＝CT平均'][ctMode];return}if(n.dataset.last===next)return;
+ n.dataset.last=next;n.textContent=next;const tag=document.createElement('small');tag.textContent='模式モデル';n.append(tag);
+}
 function intersect(f,p){const ds=f.ps.map(v=>D(S(v,p.o),p.n)),ps=[];for(let i=0;i<3;i++){const j=(i+1)%3;if(Math.abs(ds[i])<1e-6)ps.push(f.ps[i]);if(ds[i]*ds[j]<0)ps.push(mix(f.ps[i],f.ps[j],ds[i]/(ds[i]-ds[j])))}return ps.length>=2?[ps[0],ps[1]]:null}
-function echo(p,c,i){const b=c.getBoundingClientRect(),w=b.width||260,h=b.height||240,d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.fillStyle='#080d14';g.fillRect(0,0,w,h);const cut=anatomy.flatMap(f=>intersect(f,p)||[]).concat([geo.hub]),coords=cut.map(v=>{const q=S(v,p.o);return[D(q,p.x),D(q,p.y)]}),xs=coords.map(v=>v[0]),ys=coords.map(v=>v[1]),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys),cx=(xmin+xmax)/2,cy=(ymin+ymax)/2,k=Math.min((w-40)/Math.max(50,xmax-xmin+12),Math.max(10,h-48)/Math.max(50,ymax-ymin+12)),pt=v=>{const q=S(v,p.o);return[w/2+(D(q,p.x)-cx)*k,h/2+(D(q,p.y)-cy)*k]};function stroke(a,b,c,width=1){const x=pt(a),y=pt(b);g.beginPath();g.moveTo(...x);g.lineTo(...y);g.strokeStyle=c;g.lineWidth=width;g.stroke()}for(const f of anatomy){const seg=intersect(f,p);if(seg)stroke(...seg,f.kind==='leaflet'?'#e0e5e9':f.kind==='wall'?'#526070':'#a0aab9',f.kind==='leaflet'||f.kind==='fossa'?1.8:1)}for(const f of faces){if(!['device','clip','gripper','marker'].includes(f.kind))continue;const seg=intersect(f,p);if(seg)stroke(...seg,f.kind==='clip'?'#f5d995':f.kind==='gripper'?'#fff':'#d4eeff',1.6)}const pos=mode==='tsp'?geo.punct:geo.hub,dist=Math.abs(D(S(pos,p.o),p.n));if(dist<1.5){const q=pt(pos);g.beginPath();g.arc(...q,4,0,2*PI);g.strokeStyle='#f7d38a';g.stroke()}if(mode==='tsp'&&i===2){const foot=[...geo.punct.slice(0,2),0];stroke(geo.punct,foot,'#f7d38a',1.5)}g.font='11px system-ui';g.fillStyle='#b7c6d8';g.textAlign='left';g.fillText(p.left,7,h-9);g.textAlign='right';g.fillText(p.right,w-7,h-9);g.textAlign='center';g.fillText(p.top,w/2,14);g.fillText(p.bottom,w/2,h-25);g.textAlign='left';g.fillStyle=p.color;g.fillText(dist<1.5?'In plane':'Out of plane '+dist.toFixed(1)+' mm',8,28)}
-function draw(){geo=kine(s,gr);const q=geo;faces=anatomy.filter(f=>wall||!['wall','svc','ivc'].includes(f.kind)).map(f=>['sept','fossa'].includes(f.kind)?{...f,a:s.opacity/100}:f);marks=[];lines=[];ell(q.punct,[1.4,1.4,1.4],[244,205,118],1,'tsp');tube([A(q.punct,[17,0,0]),q.punct,...q.sg.ps,q.out],4.05,col.sg);tube([q.out,...q.ss.ps],2.65,col.ss);tube([q.dc.p,q.hub],1.25,col.ss);tube([A(q.out,M(q.sg.end.t,-.5)),A(q.out,M(q.sg.end.t,.5))],4.2,[225,230,240],'marker');for(let i=0;i<2;i++){tube([q.hub,q.arms[i]],1.15,col.clip,'clip');tube([q.pivot,q.grips[i]],.6,col.gr,'gripper');mark(q.grips[i],'G'+(i+1))}mark(q.punct,'TSP','#ffe3a5');mark(q.hub,'Clip','#ffe0a0');mark(fossa(15,3),'Fossa ovalis');mark([17,-28,49],'Ao','#f3a0a5');for(let i=0;i<3;i++){mark([-13+i*13,-8,1],'A'+(i+1));mark([-13+i*13,10,1],'P'+(i+1))}if(q.hit){line(q.hub,A(q.hit,M(q.dc.t,14)),'#dbe7f3',[4,4]);mark(q.hit,'Target')}if(mode==='tsp')line(q.punct,[...q.punct.slice(0,2),0],'#f0c67a',[4,4]);if(axes)for(const [f,name] of [[q.sg.end,'SGC'],[q.cd,'SS'],[q.dc,'DC']]){for(const [v,n,c] of [[f.u,'u','#ffbb79'],[f.v,'v','#8fe1c7']]){const p=A(f.p,M(v,9));line(f.p,p,c,[],2);mark(p,name+' '+n,c)}}const ps=getPlanes();if(planesOn)for(const p of ps){const a=A(p.o,A(M(p.x,-35),M(p.y,-32))),b=A(p.o,A(M(p.x,35),M(p.y,-32))),c=A(p.o,A(M(p.x,35),M(p.y,32))),d=A(p.o,A(M(p.x,-35),M(p.y,32))),cc=p.color==='#80b0fa'?[100,155,245]:p.color==='#edba75'?[235,180,94]:[140,213,163];face([a,b,c],cc,.08,'plane');face([a,c,d],cc,.08,'plane')}$('height').textContent=q.punct[2].toFixed(1)+' mm';$('tilt').textContent=Math.round(G(Math.acos(cl(-q.dc.t[2],-1,1))))+'°';$('ori').textContent=Math.round(G(Math.atan2(Math.abs(q.armAxis[0]),Math.abs(q.armAxis[1]))))+'°';$('markers').setAttribute('transform',`translate(${s.str*6.3} 0)`);$('strtext').textContent=Math.abs(s.str)<4?'Markers straddling':s.str>0?'Distal shift':'Proximal shift';if($('g1'))$('g1').textContent='G1 '+(gr[0]?'Down':'Up');if($('g2'))$('g2').textContent='G2 '+(gr[1]?'Down':'Up');if($('status'))$('status').textContent=((s.si/17)**2+(s.p/13)**2<=1?'卵円窩モデル内':'卵円窩モデル外')+' ｜ System slide '+s.push+' mm ｜ SGC/SSの軸回転は独立';if(imageMode==='3d')render3d();if($('echoes').children.length!==ps.length){$('echoes').innerHTML='';for(const p of ps){const e=document.createElement('div');e.className='echo';e.innerHTML=`<div style="color:${p.color}">${p.name} <small>${p.angle}</small></div><canvas></canvas>`;$('echoes').append(e)}}teeIndex=Math.min(teeIndex,ps.length-1);Array.from($('echoes').children).forEach((e,i)=>e.hidden=i!==teeIndex);if(imageMode==='tee')echo(ps[teeIndex],$('echoes').children[teeIndex].querySelector('canvas'),teeIndex)}
-function set(v){s={...s,...v};for(const [id,b] of Object.entries(inputs)){b.i.value=s[id];b.o.textContent=s[id]+b.unit}draw()}function preset(v,m='steer'){mode=m;gr=[false,false];set({...defaults(),...v})}for(const [label,v,m] of [['標準',{},'steer'],['Superior',{si:13},'tsp'],['Inferior',{si:-12},'tsp'],['Anterior',{p:-11},'tsp'],['System Push',{push:6},'steer'],['System Pull',{push:-6},'steer'],['SGC Torque',{torque:45},'steer']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>preset(v,m);$('presets').append(b)}$('reset').onclick=()=>{yaw=.55;pitch=.65;zoom=1.2;wall=axes=false;planesOn=labels=track=true;$('track').textContent='断面追従 ON';preset({});$('phase').value='steer';$('camera').value='3d';updatePlaneOptions();renderControls()};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{[yaw,pitch]=({'3d':[.55,.65],sur:[0,-PI/2],ml:[0,0],ap:[PI/2,0]})[b.dataset.view];if(b.dataset.view==='sur'){yaw=0;pitch=PI/2}draw()});for(const [id,fn] of [['wall',()=>wall=!wall],['planes',()=>planesOn=!planesOn],['axes',()=>axes=!axes],['labels',()=>labels=!labels],['g1',()=>gr[0]=!gr[0]],['g2',()=>gr[1]=!gr[1]],['up',()=>gr=[false,false]],['down',()=>gr=[true,true]],['tsp',()=>mode='tsp'],['steer',()=>mode='steer']])if($(id))$(id).onclick=()=>{fn();draw()};$('track').onclick=()=>{track=!track;$('track').textContent='断面追従 '+(track?'ON':'OFF');draw()};let last=null;oc.onpointerdown=e=>{last=[e.clientX,e.clientY];oc.setPointerCapture(e.pointerId)};oc.onpointermove=e=>{if(!last)return;yaw+=(e.clientX-last[0])*.008;pitch=cl(pitch+(e.clientY-last[1])*.008,-PI/2,PI/2);last=[e.clientX,e.clientY];draw()};oc.onpointerup=oc.onpointercancel=()=>last=null;oc.addEventListener('wheel',e=>{e.preventDefault();zoom=cl(zoom*Math.exp(-e.deltaY*.001),.55,2.5);draw()},{passive:false});function updatePlaneOptions(){const names=mode==='tsp'?['Bicaval','Basal SAX','Four chamber']:['Intercommissural','LVOT / LAX'];teeIndex=Math.min(teeIndex,names.length-1);$('teeplane').innerHTML=names.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('teeplane').value=teeIndex}
-$('show3d').onclick=()=>{imageMode='3d';syncViewer()};$('showtee').onclick=()=>{imageMode='tee';syncViewer()};$('camera').onchange=()=>{document.querySelector(`[data-view="${$('camera').value}"]`).click()};$('teeplane').onchange=()=>{teeIndex=+$('teeplane').value;draw()};$('phase').onchange=()=>{mode=$('phase').value;updatePlaneOptions();draw()};$('info').onclick=()=>$('about').showModal();$('closeinfo').onclick=()=>$('about').close();
-new ResizeObserver(()=>{if(imageMode==='3d')draw()}).observe(oc);new ResizeObserver(()=>{if(imageMode==='tee')draw()}).observe($('echoes'));renderControls();draw();
-</script></html>
+function echo(p,c,i){const b=c.getBoundingClientRect(),w=b.width||260,h=b.height||240,d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.fillStyle='#080d14';g.fillRect(0,0,w,h);const cuts=[];
+ const comparison=activeGroup===6;for(const f of comparison?faces:anatomy){const seg=intersect(f,p);if(seg)cuts.push([f,seg])}
+ const center=comparison?[5,-10,1]:mode==='tsp'?geo.punct:[-2,1,20],relative=S(center,p.o);
+ let cx=D(relative,p.x),cy=D(relative,p.y),width=mode==='tsp'?78:76,height=mode==='tsp'?72:63;
+ if(comparison){width=126;height=108}if(teeWide||comparison){
+  const coords=(comparison?[...anatomy,...getCT()].flatMap(f=>intersect(f,p)||[]):cuts.flatMap(([,seg])=>seg).concat([geo.hub])).map(v=>{const q=S(v,p.o);return[D(q,p.x),D(q,p.y)]});
+  const xs=coords.map(v=>v[0]),ys=coords.map(v=>v[1]);
+  cx=(Math.min(...xs)+Math.max(...xs))/2;cy=(Math.min(...ys)+Math.max(...ys))/2;
+  width=Math.max(50,Math.max(...xs)-Math.min(...xs)+12);height=Math.max(50,Math.max(...ys)-Math.min(...ys)+12)
+ }
+ const k=Math.min((w-24)/width,Math.max(10,h-16)/height),pt=v=>{const q=S(v,p.o);return[w/2+(D(q,p.x)-cx)*k,h/2+(D(q,p.y)-cy)*k]};function stroke(a,b,c,width=1){const x=pt(a),y=pt(b);g.beginPath();g.moveTo(...x);g.lineTo(...y);g.strokeStyle=c;g.lineWidth=width;g.stroke()}for(const [f,seg] of cuts){stroke(...seg,f.ct!=null?(ctMode===2?'#65e7f9':['#ed9898','#ffb595','#86c6f8','#83a4ff','#ffd168'][f.ct]):f.kind==='cusp'?'#ffc298':f.kind==='curtain'?'#f0ce96':f.kind==='leaflet'?'#e0e5e9':f.kind==='wall'?'#526070':'#a0aab9',f.kind==='leaflet'||f.kind==='cusp'||f.kind==='curtain'||f.kind==='fossa'?1.8:1)}for(const f of faces){if(!['device','clip','gripper','marker'].includes(f.kind))continue;const seg=intersect(f,p);if(seg)stroke(...seg,f.kind==='clip'?'#f5d995':f.kind==='gripper'?'#fff':'#d4eeff',1.6)}const pos=mode==='tsp'?geo.punct:geo.hub,dist=Math.abs(D(S(pos,p.o),p.n));if(!comparison&&dist<1.5){const q=pt(pos);g.beginPath();g.arc(...q,4,0,2*PI);g.strokeStyle='#f7d38a';g.stroke()}if(mode==='tsp'&&i===2){const foot=[...geo.punct.slice(0,2),0];stroke(geo.punct,foot,'#f7d38a',1.5)}g.font='11px system-ui';g.fillStyle='#b7c6d8';g.textAlign='left';g.fillText(p.left,7,h-9);g.textAlign='right';g.fillText(p.right,w-7,h-9);g.textAlign='center';g.fillText(p.top,w/2,14);g.fillText(p.bottom,w/2,h-25);g.textAlign='left';g.fillStyle=p.color;g.fillText(comparison?['操作モデル','CT平均','水色＝CT平均'][ctMode]:dist<1.5?'In plane':'Out of plane '+dist.toFixed(1)+' mm',8,28)}
+function showMotion(q){
+ const outside=(s.si/17)**2+(s.p/13)**2>1;
+ const notices=[outside?'卵円窩外':'',s.experiment===1?'卵円窩 前4 mm':s.experiment===2?'屈曲面 前15°':'',Math.abs(s.str)>=4?'Straddle 偏位（模式）':''].filter(Boolean);
+ $('flags').textContent=notices.join(' ｜ ');$('flags').hidden=!notices.length;
+
+ if(activeGroup===0&&$('exampleState')){
+  const t=q.dc.t,v=S(q.hub,mvEdge(.5)),gap=t[2]<-.025?-v[2]/t[2]:-1;
+  const err=gap>=0?Math.hypot(...A(v,M(t,gap))).toFixed(1)+' mm':'交点なし';
+  $('exampleState').textContent='軸のずれ '+err+' ｜ Torque '+s.torque+'° ｜ ± '+s.plus+' ｜ Push '+s.push+' mm ｜ M '+s.m+' ｜ A/P '+s.ap+' ｜ DC '+s.advance+' mm'
+ }
+ const node=$('motionHint');if(!node)return;
+ const id=node.dataset.control,tsp=id==='si'||id==='p',ref=tsp?defaults()[id]:0;
+ const baseline=kine({...s,[id]:ref},gr),origin=baseline.hub;
+ const [x,y,z]=S(q.hub,origin),parts=[];
+ if(Math.abs(x)>.05)parts.push(x>0?'内側':'外側');
+ if(Math.abs(y)>.05)parts.push(y>0?'後方':'前方');
+ if(tsp&&Math.abs(z)>.05)parts.push(z>0?'左房側':'左室側');
+ const prefix=id==='torque'?'SGC方位差 '+Math.round(-G(q.access.yaw))+'°｜':id==='push'?(s.push>0?'架台：頭側 → ':s.push<0?'架台：尾側 → ':''):tsp?'穿刺軸 +4 mm 比｜':'';
+ node.textContent=prefix+'Clip基部 '+(parts.length?parts.join('・'):'基準位置');
+ if(s[id]!==ref){
+  line(origin,q.hub,'#77d7e6',[4,3],2);
+  if(tsp){
+   line(baseline.punct,q.punct,'#ffd283',[3,3],2);
+   ell(origin,[1,1,1],[119,215,230],.75,'reference')
+  }
+ }
+}
+function drawCT(){
+ const ct=getCT();marks=[];lines=[];
+ $('flags').hidden=true;
+ const old=anatomy.filter(f=>!['sept','fossa'].includes(f.kind));
+ faces=ctMode===0?old:ctMode===1?ct.slice():old.map(f=>({...f,a:f.a*.46})).concat(ct.map(f=>({...f,c:[85,232,247],a:.25})));
+ if(imageMode==='3d'){
+  if(ctMode!==0){
+   for(let j=0;j<5;j++)mark(ctCenters[j],['左房','左室','右房','右室','大動脈'][j],ctMode===2?'#7cf4ff':'#fff',true);
+   const av=ctStats.slice(2,5);
+   line([0,0,0],av,'#94f5fc',[3,3],2);mark(av,'Ao 推定','#94f5fc',true);mark([0,0,0],'MV 推定','#94f5fc',true)
+  }
+  if(ctMode!==1){mark(aoBase,'Ao 操作','#ffd59b',true);mark([0,0,0],'MV 操作','#ffd59b',true)}
+  render3d();return
+ }
+ const ps=[plane('Intercommissural','中央',[0,0,0],[-1,0,0],[0,0,-1],'#80b0fa','内側','外側','左房','左室'),plane('LVOT / LAX','両弁中心',[0,0,0],[11,-26,0],[0,0,-1],'#edba75','後方','前方','左房','左室')];
+ const area=$('echoes');area.innerHTML='';
+ const e=document.createElement('div');e.className='echo';const p=ps[teeIndex];
+ e.innerHTML='<div>'+p.name+' · '+p.angle+'</div><canvas></canvas>';area.append(e);echo(p,e.querySelector('canvas'),teeIndex)
+}
+function draw(){if(activeGroup===6)return drawCT();if(builtOffset!==foOffset(s))build();updateHandleIndicators();geo=kine(s,gr);const q=geo;faces=anatomy.filter(f=>(wall&&!focusState)||!['wall','svc','ivc'].includes(f.kind)).map(f=>['sept','fossa'].includes(f.kind)?{...f,a:s.opacity/100}:f);marks=[];lines=[];mark(mvEdge(1),'前交連','#8fe5ed',true);mark(mvEdge(0),'後交連','#8fe5ed',true);ell(q.punct,[1.4,1.4,1.4],[244,205,118],1,'tsp');tube([...accessPath(q),...q.entry.ps,...q.sg.ps,q.out],4.05,col.sg,'device',focusState ? 0.10:1,q);tube([q.out,...q.ss.ps],2.65,col.ss,'device',focusState ? 0.13:1);tube([q.dc.p,q.hub],1.25,col.ss,'device',focusState ? 0.28:1);tube([A(q.out,M(q.sg.end.t,-.5)),A(q.out,M(q.sg.end.t,.5))],4.2,[225,230,240],'marker',focusState ? 0.18:1);for(let i=0;i<2;i++){tube([q.hub,q.arms[i]],1.15,col.clip,'clip');tube([q.pivot,q.grips[i]],.6,col.gr,'gripper');if(!camPresets[camMode]||activeGroup===5)mark(q.grips[i],'G'+(i+1))}mark(q.punct,'TSP','#ffe3a5');mark(q.hub,'Clip','#ffe0a0');showMotion(q);if(camPresets[camMode]){
+ mark(fossa(0,foOffset(s)),'卵円窩','#e1c6fa',true);mark(aoAsc,'上行大動脈','#f5a7ad',true);mark(ncSinus,'無冠尖洞','#f5a7ad',true);
+ mark(materialCurtain(.42,.54),'線維性連続','#ffe0a2',true);mark(mvHinge(PI*.51),'僧帽弁・後尖側','#ffc0cc',true);
+ if(wall){mark([-12,4,-36],'左室','#ffc0be',true);mark([17,-29,-22],'右室','#9bd3ff',true);mark([-42,-15,38],'左心耳','#ffc4b8',true);mark(LAcenter,'左房','#edb4d0',true);mark(A(RAcenter,bodyPoint(9,7,5)),'右房','#add1ef',true);mark(IVC,'下大静脈','#add1ef',true)}
+ }else{mark(fossa(15,3+foOffset(s)),'Fossa ovalis');mark(aoSTJ,'Ao','#f3a0a5');for(let i=0;i<3;i++){const u=Math.acos((i-1)*.7)/PI;mark(leaflet(-1,u,.47),'A'+(i+1));mark(leaflet(1,u,.48),'P'+(i+1))}}if(q.hit){line(q.hub,A(q.hit,M(q.dc.t,14)),'#dbe7f3',[4,4]);if(!camPresets[camMode])mark(q.hit,'軸の弁輪面交点')}if(mode==='tsp')line(q.punct,[...q.punct.slice(0,2),0],'#f0c67a',[4,4]);if(axes)for(const [f,name] of [[q.sg.end,'SGC'],[q.cd,'SS'],[q.dc,'DC']]){for(const [v,n,c] of [[f.u,'u','#ffbb79'],[f.v,'v','#8fe1c7']]){const p=A(f.p,M(v,9));line(f.p,p,c,[],2);mark(p,name+' '+n,c)}}const ps=getPlanes();if(planesOn)for(const p of ps){const a=A(p.o,A(M(p.x,-35),M(p.y,-32))),b=A(p.o,A(M(p.x,35),M(p.y,-32))),c=A(p.o,A(M(p.x,35),M(p.y,32))),d=A(p.o,A(M(p.x,-35),M(p.y,32))),cc=p.color==='#80b0fa'?[100,155,245]:p.color==='#edba75'?[235,180,94]:[140,213,163];face([a,b,c],cc,.08,'plane');face([a,c,d],cc,.08,'plane')}$('height').textContent=q.punct[2].toFixed(1)+' mm';$('tilt').textContent=Math.round(G(Math.acos(cl(-q.dc.t[2],-1,1))))+'°';$('ori').textContent=armError(q)==null?'—':Math.round(armError(q))+'°';$('markers').setAttribute('transform',`translate(${s.str*6.3} 0)`);$('strtext').textContent=Math.abs(s.str)<4?'Markers straddling':s.str>0?'Distal shift':'Proximal shift';if($('g1'))$('g1').textContent='G1 '+(gr[0]?'Down':'Up');if($('g2'))$('g2').textContent='G2 '+(gr[1]?'Down':'Up');if($('g1'))gr.forEach((v,i)=>$('g'+(i+1)).setAttribute('aria-pressed',v));if($('status'))$('status').textContent=((s.si/17)**2+(s.p/13)**2<=1?'卵円窩モデル内':'卵円窩モデル外')+' ｜ System slide '+s.push+' mm ｜ SGC/SSの軸回転は独立';if(imageMode==='3d')render3d();if($('echoes').children.length!==ps.length){$('echoes').innerHTML='';for(const p of ps){const e=document.createElement('div');e.className='echo';e.innerHTML=`<div style="color:${p.color}">${p.name} <small>${p.angle}</small></div><canvas></canvas>`;$('echoes').append(e)}}teeIndex=Math.min(teeIndex,ps.length-1);Array.from($('echoes').children).forEach((e,i)=>e.hidden=i!==teeIndex);if(imageMode==='tee')echo(ps[teeIndex],$('echoes').children[teeIndex].querySelector('canvas'),teeIndex)}
+function set(v){s={...s,...v};for(const [id,b] of Object.entries(inputs)){b.i.value=s[id];b.o.textContent=s[id]+b.unit}draw()}function preset(v,m='steer'){mode=m;gr=[false,false];$('phase').value=m;updatePlaneOptions();set({...defaults(),...v});syncViewer()}for(const [label,v,m] of [['標準',{},'steer'],['Superior',{si:13},'tsp'],['Inferior',{si:-12},'tsp'],['Anterior',{p:-11},'tsp'],['System Push',{push:6},'steer'],['System Pull',{push:-6},'steer'],['SGC Torque',{torque:45},'steer']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>preset(v,m);$('presets').append(b)}$('reset').onclick=()=>{clearFocus();teeWide=false;teeIndex=0;lastHandle=activeGroup=1;activeParameter={};camMode='body-side';yaw=pitch=0;zoom=1.12;wall=true;axes=planesOn=false;labels=track=true;$('track').textContent='断面追従 ON';preset({});$('phase').value='steer';$('camera').value=camMode;updatePlaneOptions();renderControls()};function selectView(view){clearFocus();camMode=view;if(view==='sinus')cameraCenter=aoSinus;$('camera').value=view;[yaw,pitch]=({'3d':[.55,.65],sur:[0,PI/2],ml:[0,0],ap:[PI/2,0]})[view]||[0,0];draw()}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>selectView(b.dataset.view));for(const [id,fn] of [['wall',()=>wall=!wall],['planes',()=>planesOn=!planesOn],['axes',()=>axes=!axes],['labels',()=>labels=!labels],['g1',()=>gr[0]=!gr[0]],['g2',()=>gr[1]=!gr[1]],['up',()=>gr=[false,false]],['down',()=>gr=[true,true]],['tsp',()=>mode='tsp'],['steer',()=>mode='steer']])if($(id))$(id).onclick=()=>{fn();draw()};$('track').onclick=()=>{track=!track;$('track').textContent='断面追従 '+(track?'ON':'OFF');draw()};const fingers=new Map();
+let queued=false;
+function refreshCamera(){
+ if(queued)return;
+ queued=true;requestAnimationFrame(()=>{queued=false;if(imageMode==='3d')render3d()})
+}
+function zoomAt(x,y,factor,dx=0,dy=0){
+ const next=cl(zoom*factor,.55,8),r=next/zoom;
+ panX=cl(x-W/2+(panX-x+W/2)*r+dx,-W*3,W*3);
+ panY=cl(y-H/2+(panY-y+H/2)*r+dy,-H*3,H*3);
+ zoom=next;refreshCamera()
+}
+function localPoint(e){const b=oc.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+oc.onpointerdown=e=>{
+ if(fingers.size>=2)return;
+ oc.setPointerCapture(e.pointerId);fingers.set(e.pointerId,localPoint(e))
+};
+oc.onpointermove=e=>{
+ const a=fingers.get(e.pointerId);if(!a)return;
+ const b=localPoint(e);fingers.set(e.pointerId,b);
+ if(fingers.size===2){
+  const c=[...fingers.values()].find(p=>p!==b);
+  zoomAt((a[0]+c[0])/2,(a[1]+c[1])/2,Math.max(8,Math.hypot(...S(b,c)))/Math.max(8,Math.hypot(...S(a,c))),(b[0]-a[0])/2,(b[1]-a[1])/2)
+ }else{
+  yaw+=(b[0]-a[0])*.008;pitch+=(b[1]-a[1])*.008;
+  if(!camPresets[camMode])pitch=cl(pitch,-PI/2,PI/2);refreshCamera()
+ }
+};
+oc.onpointerup=oc.onpointercancel=oc.onlostpointercapture=e=>fingers.delete(e.pointerId);
+oc.addEventListener('wheel',e=>{e.preventDefault();zoomAt(...localPoint(e),Math.exp(-e.deltaY*.001))},{passive:false});
+function clearFocus(){
+ focusState=null;cameraCenter=[11,-7,6];panX=panY=0;zoom=1.12;
+ $('focusMV').textContent='僧帽弁';$('focusMV').setAttribute('aria-pressed','false')
+}
+$('focusMV').onclick=()=>{
+ if(focusState){
+  const prior=focusState;clearFocus();({camMode,yaw,pitch,panX,panY,zoom}=prior);if(camMode==='sinus')cameraCenter=aoSinus
+ }else{
+  focusState={camMode,yaw,pitch,panX,panY,zoom};
+  cameraCenter=[0,0,-1];camMode='sur';yaw=0;pitch=PI/2;zoom=1;panX=panY=0;
+  $('focusMV').textContent='元の視点';$('focusMV').setAttribute('aria-pressed','true')
+ }
+ $('camera').value=camMode;draw()
+};
+$('homeView').onclick=()=>selectView(camMode==='sinus'?'body-side':focusState?.camMode||camMode);
+function updatePlaneOptions(){const names=mode==='tsp'?['Bicaval','Basal SAX','Four chamber']:['Intercommissural','LVOT / LAX'];teeIndex=Math.min(teeIndex,names.length-1);$('teeplane').innerHTML=names.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('teeplane').value=teeIndex}
+$('show3d').onclick=()=>{imageMode='3d';syncViewer()};$('showtee').onclick=()=>{imageMode='tee';syncViewer()};$('camera').onchange=()=>selectView($('camera').value);$('teeplane').onchange=()=>{teeIndex=+$('teeplane').value;if(activeGroup===4)renderControls();draw()};$('phase').onchange=()=>{mode=$('phase').value;updatePlaneOptions();syncViewer()};$('info').onclick=()=>$('about').showModal();$('closeinfo').onclick=()=>$('about').close();
+new ResizeObserver(()=>{if(activeHandle())updateHandleIndicators()}).observe($('controls'));new ResizeObserver(()=>{if(imageMode==='3d')draw()}).observe(oc);new ResizeObserver(()=>{if(imageMode==='tee')draw()}).observe($('echoes'));renderControls();draw();
+</script>
+</html>

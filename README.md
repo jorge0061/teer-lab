@@ -1,8 +1,8 @@
-# TEER Lab v0.2.1
+# TEER Lab v0.8.1
 
 Interactive 3D educational simulator for transcatheter edge-to-edge repair.
 
-Unofficial educational geometry prototype. Not for clinical use or a substitute for supervised device training. No patient data. No affiliation with Abbott.
+Unofficial educational geometry prototype. Not for clinical use or a substitute for supervised device training. Includes pooled geometry derived from six public ImageCAS label maps. No individual CT scans are served. No affiliation with Abbott.
 
 ## Run
 Open `index.html` in a modern browser. No installation, build, server or external dependencies are required. WebGL is preferred; Canvas is the fallback. Basic browser rendering and interactions have been smoke-tested; this does not establish clinical accuracy.
@@ -16,6 +16,10 @@ Open `index.html` in a modern browser. No installation, build, server or externa
 
 ## Test
 Run `node test.cjs`. This checks the JavaScript syntax and numerical model invariants, not anatomical or clinical accuracy.
+
+## v0.8.1
+- CT-informed chambers, three sinuses of Valsalva, 3D and sectional views, SGC/CDS controls, and CT comparison. Keep ct.js and walls.js alongside index.html.
+- Sources and limitations are in the in-app references. See [Hansen et al., STACOM 2025](https://github.com/Bjonze/Public-Cardiac-CT-Dataset), [ImageCAS](https://github.com/XiaoweiXu/ImageCAS-A-Large-Scale-Dataset-and-Benchmark-for-Coronary-Artery-Segmentation-based-on-CT), and [TotalSegmentator](https://doi.org/10.1148/ryai.230024).
 
 ## v0.2.1
 - Added a collapsed reference menu for transseptal puncture, steering strategy, and MitraClip G4 clip selection. Each topic opens independently.
