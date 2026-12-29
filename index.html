@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TEER Lab · 0.8.7</title>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TEER Lab · 0.8.8</title>
 <style>
 :root{color-scheme:dark;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#111315;color:#e8e9eb;--line:#303337;--muted:#95999f;--accent:#d6dfdd}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{height:100dvh;display:grid;grid-template-rows:56px minmax(0,1fr) 30px 264px;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));gap:0}button,select,input{font:inherit}button,select{color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;min-height:36px;padding:6px 12px;cursor:pointer}button:hover,select:hover{background:#282c30}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #c7d8d5;outline-offset:3px}button[aria-selected=true],button[aria-pressed=true]{background:#d6dfdd;color:#131817;border-color:#d6dfdd}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:17px;font-weight:600;letter-spacing:-.4px;margin:0}header small{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:8px}.header-actions,.segmented{display:flex;gap:4px}.segmented{padding:3px;background:#1c1f22;border-radius:6px}.segmented button{border:0;min-width:64px;min-height:30px;padding:4px 12px;font-size:14px}.quiet{border:0;color:var(--muted);font-size:14px;padding:4px 8px}.viewer{min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0a111b}.viewer-tools{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 10px;background:#181b1e;flex-shrink:0;height:46px}.viewer-tools select{font-size:14px;min-height:30px;padding:3px 8px;max-width:54%;background:#181b1e}.viewer-tools button{font-size:14px;min-height:30px;padding:3px 9px}.stage{position:relative;flex:1;min-height:0}.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#overlay{cursor:grab}.echoes{flex:1;min-height:0;display:flex}.echo{width:100%;min-height:0;display:flex;flex-direction:column}.echo>div{padding:10px 14px;font-size:14px;color:#aeb8c0!important}.echo small{float:right;color:var(--muted);font-size:12px}.echo canvas{width:100%;height:0;min-height:0;flex:1 1 0;display:block}.metrics{display:flex;align-items:center;justify-content:flex-end;gap:22px;color:var(--muted);font-size:12px;white-space:nowrap}.metrics b{font-weight:500;color:#c9cdd0;margin-left:5px}.console{border-top:1px solid var(--line);display:grid;grid-template-rows:46px minmax(0,1fr);min-height:0;padding-top:8px}.group-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.group-tabs button{border:0;border-radius:4px;color:var(--muted);font-size:14px;padding:6px}.group-tabs button[aria-selected=true]{background:#262b2d;color:#eef1f0}.controls{min-height:0;padding:14px 12px 8px;max-width:900px;width:100%;margin:0 auto;height:100%}.control-options{display:flex;gap:6px}.control-options button{flex:1;font-size:14px;min-height:36px;padding:5px 8px}.control-options button[aria-pressed=true]{background:transparent;color:#e8e9eb;border-color:#9ba9a5}.control-value{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 0}.control-value label{font-size:14px;color:var(--muted)}output{font-size:26px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.6px}input[type=range]{width:100%;height:40px;margin:8px 0;accent-color:#c6d5ce;cursor:ew-resize;touch-action:pan-x}.endpoints{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.grip-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.grip-buttons button{min-height:46px}.display-toggles{display:flex;gap:6px;margin-top:12px}.display-toggles button{flex:1;font-size:13px;padding:4px}.legacy,[hidden]{display:none!important}dialog{background:#1a1d20;color:#d8dcde;border:1px solid #454b50;border-radius:8px;max-width:500px;width:calc(100% - 32px);font-size:14px;line-height:1.7}dialog::backdrop{background:#0009}dialog h2{font-size:18px}dialog a{color:#c4d6d1}dialog button{float:right}#status{font-size:12px;color:var(--muted);margin:6px 0}.marker-mini{height:50px;max-width:300px}.marker-mini svg{width:100%;height:50px}
 @media(max-width:600px){body{padding-left:10px;padding-right:10px;grid-template-rows:52px minmax(0,1fr) 28px 266px}header small{display:none}header{gap:5px}.header-actions{gap:0}.segmented button{min-width:49px;padding:4px 9px}.group-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.group-tabs button{min-height:31px;padding:3px}.console{grid-template-rows:66px minmax(0,1fr);padding-top:4px}.controls{padding:10px 4px 0}.control-value{margin-top:10px}.metrics{justify-content:space-between;gap:5px;font-size:11px}.viewer-tools{padding:7px 8px}.control-options button{font-size:13px;padding:5px}.display-toggles{margin-top:6px}.display-toggles button{min-height:30px}#status{font-size:11px}}
@@ -76,7 +76,10 @@ body{grid-template-rows:56px minmax(0,1fr) 30px 284px 44px}
 .grip-buttons button[aria-pressed=true]{background:#255266;color:#c0f4ff}
 .tee-choices{display:flex;gap:6px;margin:6px 0}
 .tee-choices button{flex:1;padding:5px;min-height:36px;font-size:13px}
-.tee-choices button[aria-pressed=true]{border-color:#72c0c7;color:#a5e5e8}
+.tee-choices button[aria-pressed=true],#rfAction{background:var(--accent);color:#131817;border-color:var(--accent)}
+#rfAction{font-weight:600;min-height:42px}
+#rfAction:active{background:#b4c4c1}
+#rfAction:disabled{opacity:1;cursor:wait}
 #teeplane{min-width:0;flex:1}
 #track{font-size:12px;white-space:nowrap}
 .viewer-tools:has(#teeplane:not([hidden])){gap:4px;padding-inline:5px}
@@ -117,7 +120,7 @@ body.expanded{grid-template-rows:44px minmax(0,1fr) 26px}
 .tee-choices button{white-space:nowrap;font-size:clamp(11px,3.35vw,14px)}
 @media(max-height:550px){#motionHint{display:none}.tee-choices button{min-height:27px;padding:2px}}
 </style>
-<header><h1>TEER Lab<small>0.8.7</small></h1><div class="segmented" role="tablist" aria-label="画像表示"><button id="show3d" role="tab" aria-selected="true">3D</button><button id="showtee" role="tab" aria-selected="false">TEE</button></div><div class="header-actions"><button id="expand" class="quiet" aria-label="画像を拡大" aria-pressed="false">⛶</button><button class="quiet" id="reset" aria-label="初期状態に戻す">↺</button><button class="quiet" id="info" aria-label="このモデルについて">?</button></div></header>
+<header><h1>TEER Lab<small>0.8.8</small></h1><div class="segmented" role="tablist" aria-label="画像表示"><button id="show3d" role="tab" aria-selected="true">3D</button><button id="showtee" role="tab" aria-selected="false">TEE</button></div><div class="header-actions"><button id="expand" class="quiet" aria-label="画像を拡大" aria-pressed="false">⛶</button><button class="quiet" id="reset" aria-label="初期状態に戻す">↺</button><button class="quiet" id="info" aria-label="このモデルについて">?</button></div></header>
 <main class="viewer"><div id="flags" role="status" hidden></div><div class="viewer-tools"><select id="camera" aria-label="3D視点"><optgroup label="患者の体軸"><option value="body-side">患者軸・側面（頭側が上）</option><option value="body-front">患者軸・正面（頭側が上）</option><option value="body-cranial">頭側から見る</option><option value="body-caudal">尾側から見る（CTの向き）</option></optgroup><optgroup label="弁の局所軸"><option value="3d">弁軸・斜め</option><option value="sinus">大動脈基部・バルサルバ洞</option><option value="sur">Surgical</option><option value="ml">弁軸・ML側面</option><option value="ap">弁軸・AP側面</option></optgroup></select><select id="teeplane" aria-label="TEE断面" hidden><option value="0">Intercommissural</option><option value="1">LVOT / LAX</option></select><select id="phase" aria-label="手技モード"><option value="steer">Steering</option><option value="tsp">Transseptal</option></select><button id="track" hidden>断面追従 ON</button></div><div class="stage" id="stage"><canvas id="gl"></canvas><canvas id="overlay"></canvas><div class="axis-note" id="axis-note"></div><div class="view-actions"><button id="focusMV" aria-pressed="false">僧帽弁</button><button id="homeView" aria-label="視点と倍率をリセット">全体</button></div></div><div class="echoes" id="echoes" hidden></div></main>
 <div class="metrics"><span>弁輪高差<b id="height"></b></span><span>軸の傾き<b id="tilt"></b></span><span>アーム偏角<b id="ori"></b></span></div>
 <div class="console"><nav class="group-tabs" id="groups" role="tablist" aria-label="操作カテゴリー"></nav><div class="controls" id="controls"></div></div>
@@ -167,7 +170,7 @@ body.expanded{grid-template-rows:44px minmax(0,1fr) 26px}
 <p class="note">教育用の概念整理。施設の手技指針・添付文書・正式なトレーニングを代替しない。モデルの臨床的妥当性は未検証。図はオリジナルの模式図で、製品の実寸・実機挙動を保証しない。</p>
 </article></div></details>
 <div class="legacy"><div id="views"><button data-view="3d">3D</button><button data-view="sur">Surgical</button><button data-view="ml">ML側面</button><button data-view="ap">AP側面</button></div><button id="tsp">Transseptal</button><button id="steer">Steering</button><div id="presets"></div><svg><g id="markers"></g><text id="strtext"></text></svg></div>
-<dialog id="about"><button id="closeinfo">閉じる</button><h2>TEER Lab</h2><p>穿刺では接触、テンティング、穿通後を切り替えられます。弁輪高差は変形前の穿刺点を基準とします。中隔の変形、露出長や太さは視認用の模式表現です。「穿刺」→「手元操作」で対応する断面に切り替わります。「参考資料」に操作の流れと数値の読み方があります。</p><p>教育用の幾何学モデルです。TEEは模式的な切断面で、超音波画像ではありません。臨床判断・実機トレーニングの代替には使用できません。</p><p>3D表示の「ラベル」で解剖名を表示できます（初期状態はオフ）。3D：1本指で回転、2本指で拡大縮小・移動。「僧帽弁」で左房側から拡大し、シャフトを半透明にします。「全体」で視点をリセット。心腔と血管は一体化した模式形状です。肺静脈入口の縦横比と大きさは<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4866618/" target="_blank" rel="noopener">CT研究の平均径</a>を参考にしています。入口形状には平滑化とデフォルメを加えています。個別CTの再構成ではありません。3D視点の「大動脈基部・バルサルバ洞」で3つの洞を拡大できます。洞の膨らみと交連の配置は模式形状です。僧帽弁と大動脈弁は観察用に両方を閉じた静的な模式形状です。心周期は再現していません。手元操作でSGCまたはCDSをタップして操作を選びます。GripperはCDS内にあります。TEE設定で表示範囲を変更できます。SteeringではIC・Grasping・LVOTの各オフセットを選ぶと該当断面に切り替わります。</p><p><a href="https://github.com/jorge0061/teer-lab#readme" target="_blank" rel="noopener">参考文献・モデルの制限</a></p></dialog>
+<dialog id="about"><button id="closeinfo">閉じる</button><h2>TEER Lab</h2><p>穿刺ではテンティングの位置を合わせ、「通電」で穿通を再生します。位置を変更するとテンティングに戻ります。効果音は模式的な操作音です。弁輪高差は変形前の穿刺点を基準とします。中隔の変形、露出長や太さは視認用の模式表現です。「穿刺」→「手元操作」で対応する断面に切り替わります。「参考資料」に操作の流れと数値の読み方があります。</p><p>教育用の幾何学モデルです。TEEは模式的な切断面で、超音波画像ではありません。臨床判断・実機トレーニングの代替には使用できません。</p><p>3D表示の「ラベル」で解剖名を表示できます（初期状態はオフ）。3D：1本指で回転、2本指で拡大縮小・移動。「僧帽弁」で左房側から拡大し、シャフトを半透明にします。「全体」で視点をリセット。心腔と血管は一体化した模式形状です。肺静脈入口の縦横比と大きさは<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4866618/" target="_blank" rel="noopener">CT研究の平均径</a>を参考にしています。入口形状には平滑化とデフォルメを加えています。個別CTの再構成ではありません。3D視点の「大動脈基部・バルサルバ洞」で3つの洞を拡大できます。洞の膨らみと交連の配置は模式形状です。僧帽弁と大動脈弁は観察用に両方を閉じた静的な模式形状です。心周期は再現していません。手元操作でSGCまたはCDSをタップして操作を選びます。GripperはCDS内にあります。TEE設定で表示範囲を変更できます。SteeringではIC・Grasping・LVOTの各オフセットを選ぶと該当断面に切り替わります。</p><p><a href="https://github.com/jorge0061/teer-lab#readme" target="_blank" rel="noopener">参考文献・モデルの制限</a></p></dialog>
 <script src="walls.js"></script>
 <script id="kinematics">
 'use strict';
@@ -483,6 +486,39 @@ function updateHandleIndicators(){
   if(svg.dataset.drawn!==key){model(svg,k,s,sel);svg.dataset.drawn=key}
  }
 }
+let rfFrame=0,rfSound;
+function rfLabel(){
+ const b=$('rfAction');if(!b)return;
+ b.disabled=s.rfStage>1&&s.rfStage<2;
+ b.textContent=s.rfStage===1?'通電':s.rfStage===2?'テンティングに戻す':'通電中…'
+}
+function resetRF(){
+ cancelAnimationFrame(rfFrame);rfFrame=0;s.rfStage=1;rfLabel()
+}
+function rfClick(){
+ try{
+  rfSound??=new (window.AudioContext||window.webkitAudioContext)();
+  const ctx=rfSound;ctx.resume().catch(()=>{});
+  const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+  o.frequency.setValueAtTime(780,t);o.frequency.exponentialRampToValueAtTime(145,t+.035);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.085,t+.002);
+  g.gain.exponentialRampToValueAtTime(.0001,t+.042);
+  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.045)
+ }catch{}
+}
+function fireRF(){
+ if(mode!=='tsp'||s.rfStage!==1)return;
+ rfClick();
+ const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ const start=performance.now();
+ function step(now){
+  if(mode!=='tsp'||s.rfStage===1&&now!==start){resetRF();return}
+  const u=reduced?1:cl((now-start)/245,0,1);
+  s.rfStage=u===1?2:1.01+.99*u;rfLabel();draw();
+  rfFrame=u<1?requestAnimationFrame(step):0
+ }
+ step(start)
+}
 function renderControls(){
  $('groups').innerHTML='';displayedGroups.forEach(([i,name])=>{const b=document.createElement('button');b.textContent=i===4?(imageMode==='tee'?'TEE設定':'3D表示'):name;b.setAttribute('role','tab');b.setAttribute('aria-selected',i===1?activeHandle():i===activeGroup);b.onclick=()=>{activeGroup=i===1?lastHandle:i;$('controls').scrollTop=0;if(i!==4){const phase=i===0?'tsp':'steer';if(mode!==phase){mode=phase;$('phase').value=mode;teeIndex=0;updatePlaneOptions()}}syncViewer()};$('groups').append(b)});
  const box=$('controls');box.innerHTML='';inputs={};deviceSlots={};
@@ -523,22 +559,19 @@ function renderControls(){
  target.append(row);
  const i=row.querySelector('input'),o=row.querySelector('output');inputs[id]={i,o,unit};
  if(['push','advance','str'].includes(id))i.dir='rtl';
- i.oninput=()=>{s[id]=+i.value;o.textContent=s[id]+unit;draw()};
+ i.oninput=()=>{if(id==='si'||id==='p')resetRF();s[id]=+i.value;o.textContent=s[id]+unit;draw()};
  if(['si','p','push','plus','torque','m','ap'].includes(id)){
   const hint=document.createElement('div');hint.id='motionHint';hint.dataset.control=id;target.append(hint)
  }else if(isHandle){const note=document.createElement('p');note.className='device-help';note.textContent=handleText[id][2];target.append(note)}
  if(activeGroup===0){
-  const stages=document.createElement('div');stages.className='tee-choices';
-  ['接触','テンティング','穿通後'].forEach((label,index)=>{
-   const button=document.createElement('button');button.textContent=label;
-   button.setAttribute('aria-pressed',index===s.rfStage);
-   button.onclick=()=>{s.rfStage=index;renderControls();draw()};stages.append(button)
-  });
-  box.append(stages)
+  const actions=document.createElement('div');actions.className='tee-choices';
+  const button=document.createElement('button');button.id='rfAction';button.type='button';
+  button.onclick=()=>{if(s.rfStage===2){resetRF();draw()}else fireRF()};
+  actions.append(button);box.append(actions);rfLabel()
  }
  if(display&&!tee){const tools=document.createElement('div');tools.className='display-toggles';for(const [name,read,toggle] of [['心臓壁',()=>wall,()=>wall=!wall],['TEE面',()=>planesOn,()=>planesOn=!planesOn],['局所軸',()=>axes,()=>axes=!axes],['ラベル',()=>labels,()=>labels=!labels]]){const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',read());b.onclick=()=>{toggle();b.setAttribute('aria-pressed',read());draw()};tools.append(b)}box.append(tools)}
 }
-function syncViewer(){const tee=imageMode==='tee';$('stage').hidden=tee;$('echoes').hidden=!tee;$('camera').hidden=tee;$('teeplane').hidden=!tee;$('track').hidden=!tee;$('phase').hidden=false;$('track').hidden=!tee||mode==='tsp';$('show3d').setAttribute('aria-selected',!tee);$('showtee').setAttribute('aria-selected',tee);renderControls();draw()}
+function syncViewer(){if(mode!=='tsp'&&s.rfStage!==1)resetRF();const tee=imageMode==='tee';$('stage').hidden=tee;$('echoes').hidden=!tee;$('camera').hidden=tee;$('teeplane').hidden=!tee;$('track').hidden=!tee;$('phase').hidden=false;$('track').hidden=!tee||mode==='tsp';$('show3d').setAttribute('aria-selected',!tee);$('showtee').setAttribute('aria-selected',tee);renderControls();draw()}
 const col={sg:[66,132,220],ss:[132,216,235],clip:[239,195,104],gr:[220,230,238],sept:[172,145,197],ao:[188,82,91],leaf:[230,176,154]};
 function face(ps,c,a=1,kind='tissue'){faces.push({ps,c,a,kind})}function surf(fn,nu,nv,c,a=1,kind='tissue'){for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=fn(i/nu,j/nv),q=fn((i+1)/nu,j/nv),v=fn(i/nu,(j+1)/nv),w=fn((i+1)/nu,(j+1)/nv);face([p,q,w],c,a,kind);face([p,w,v],c,a,kind)}}
 function tube(ps,r,c,kind='device',a=1,guide=null){ps=ps.filter((p,i)=>!i||Math.hypot(...S(p,ps[i-1]))>1e-8);if(ps.length<2)return;const axes=ps.map((p,i)=>N(S(ps[Math.min(i+1,ps.length-1)],ps[Math.max(0,i-1)])));
@@ -727,7 +760,7 @@ function render3d(){
  }}
 function updateAxisNote(){
  const fixed=camPresets[camMode],turned=Math.abs(yaw)+Math.abs(pitch)>.03;
- const next=mode==='tsp'?['RF針｜中隔に接触','RF針｜テンティング','RF針｜穿通後'][s.rfStage]:camMode==='sur'&&!focusState?.cut&&mode==='steer'?(armError(geo)==null?'局所角度の算出範囲外':'水色 接線・点線 直交｜黄 アーム') :focusState?.cut?'把持例｜弁尖を半切表示':focusState&&pitch===PI/2&&!yaw?'左房側から｜上が大動脈側':fixed?(turned?'患者軸・回転中（右・前・頭の矢印）':fixed.note):'弁の局所視点（矢印は患者軸）';
+ const next=mode==='tsp'?(s.rfStage===1?'RF針｜テンティング':s.rfStage===2?'RF針｜穿通後':'RF針｜通電中'):camMode==='sur'&&!focusState?.cut&&mode==='steer'?(armError(geo)==null?'局所角度の算出範囲外':'水色 接線・点線 直交｜黄 アーム') :focusState?.cut?'把持例｜弁尖を半切表示':focusState&&pitch===PI/2&&!yaw?'左房側から｜上が大動脈側':fixed?(turned?'患者軸・回転中（右・前・頭の矢印）':fixed.note):'弁の局所視点（矢印は患者軸）';
  const n=$('axis-note');if(n.dataset.last===next)return;
  n.dataset.last=next;n.textContent=next;const tag=document.createElement('small');tag.textContent='模式モデル';n.append(tag);
 }
@@ -851,7 +884,9 @@ function implant(q){
 // Distances are display geometry, not device settings.
 function rfSeptum(q){
  // Rays from the contact point to the fixed elliptical septal margin.
- const depth=s.rfStage===1?5.5:0;
+ // The tip crosses first. The septum then recoils, with a small damped return.
+ const u=cl((s.rfStage-1.17)/.83,0,1);
+ const depth=5.5*(1-u)**3*Math.cos(2*PI*u);
  q.contact=A(q.punct,M(RA,-depth));
  const rays=64,steps=22;
  let last;
@@ -892,9 +927,10 @@ function rfAssembly(punct){
  tube(shaft,1.63,[87,155,199],'device');
  tube([at(10),at(9)],1.7,[200,223,239],'marker');
  const ring=(d,r,k)=>{const theta=k*PI*2;return A(at(d),A(M(Sup,r*Math.cos(theta)),M(Post,r*Math.sin(theta))))};
- surf((u,v)=>ring(9-(s.rfStage===2?6.7:8.35)*u,1.34-.82*u**1.6,v),12,20,[215,226,231],1,'device');
- const tip=s.rfStage===2?-2:.4;
- if(s.rfStage===2)tube([at(2.4),at(-1.4)],.37,[222,178,91],'rf');
+ const release=cl((s.rfStage-1)/.17,0,1);
+ surf((u,v)=>ring(9-(8.35-1.65*release)*u,1.34-.82*u**1.6,v),12,20,[215,226,231],1,'device');
+ const tip=.4-2.4*release;
+ if(release>0)tube([at(1+1.4*release),at(tip+.6)],.37,[222,178,91],'rf');
  tube([at(tip+.6),at(tip)],.4,[255,231,147],'rf');
  ell(at(tip),[.4,.4,.4],[255,231,147],1,'rf');
  mark(at(tip),'RF針先','#ffe299',true);mark(at(6),'ダイレーター','#def2ff',true)
@@ -933,7 +969,7 @@ function draw(){updateHandleIndicators();geo=kine(s,gr);const q=geo,tspMode=mode
  }
  ids.forEach((i,j)=>echo(ps[i],box.children[j].querySelector('canvas'),i))
 }}
-function set(v){s={...s,...v};for(const [id,b] of Object.entries(inputs)){b.i.value=s[id];b.o.textContent=s[id]+b.unit}draw()}function preset(v,m='steer'){if(mode!==m)teeIndex=0;mode=m;gr=[false,false];$('phase').value=m;updatePlaneOptions();set({...defaults(),...v});syncViewer()}for(const [label,v,m] of [['標準',{},'steer'],['Superior',{si:13},'tsp'],['Inferior',{si:-12},'tsp'],['Anterior',{p:-11},'tsp'],['System Push',{push:6},'steer'],['System Pull',{push:-6},'steer'],['SGC Torque',{torque:45},'steer']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>preset(v,m);$('presets').append(b)}$('reset').onclick=()=>{clearFocus();teeWide=false;teeIndex=0;lastHandle=activeGroup=1;activeParameter={};camMode='body-side';yaw=pitch=0;zoom=1.12;wall=true;axes=planesOn=false;labels=false;track=true;$('track').textContent='断面追従 ON';preset({});$('phase').value='steer';$('camera').value=camMode;updatePlaneOptions();renderControls()};function selectView(view){clearFocus();camMode=view;if(view==='sinus')cameraCenter=aoSinus;$('camera').value=view;[yaw,pitch]=({'3d':[.55,.65],sur:[0,PI/2],ml:[0,0],ap:[PI/2,0]})[view]||[0,0];draw()}
+function set(v){s={...s,...v};for(const [id,b] of Object.entries(inputs)){b.i.value=s[id];b.o.textContent=s[id]+b.unit}draw()}function preset(v,m='steer'){if(mode!==m)teeIndex=0;mode=m;gr=[false,false];$('phase').value=m;updatePlaneOptions();set({...defaults(),...v});syncViewer()}for(const [label,v,m] of [['標準',{},'steer'],['Superior',{si:13},'tsp'],['Inferior',{si:-12},'tsp'],['Anterior',{p:-11},'tsp'],['System Push',{push:6},'steer'],['System Pull',{push:-6},'steer'],['SGC Torque',{torque:45},'steer']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>preset(v,m);$('presets').append(b)}$('reset').onclick=()=>{resetRF();clearFocus();teeWide=false;teeIndex=0;lastHandle=activeGroup=1;activeParameter={};camMode='body-side';yaw=pitch=0;zoom=1.12;wall=true;axes=planesOn=false;labels=false;track=true;$('track').textContent='断面追従 ON';preset({});$('phase').value='steer';$('camera').value=camMode;updatePlaneOptions();renderControls()};function selectView(view){clearFocus();camMode=view;if(view==='sinus')cameraCenter=aoSinus;$('camera').value=view;[yaw,pitch]=({'3d':[.55,.65],sur:[0,PI/2],ml:[0,0],ap:[PI/2,0]})[view]||[0,0];draw()}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>selectView(b.dataset.view));for(const [id,fn] of [['wall',()=>wall=!wall],['planes',()=>planesOn=!planesOn],['axes',()=>axes=!axes],['labels',()=>labels=!labels],['g1',()=>gr[0]=!gr[0]],['g2',()=>gr[1]=!gr[1]],['up',()=>gr=[false,false]],['down',()=>gr=[true,true]],['tsp',()=>mode='tsp'],['steer',()=>mode='steer']])if($(id))$(id).onclick=()=>{fn();updatePlaneOptions();draw()};$('track').onclick=()=>{track=!track;$('track').textContent='断面追従 '+(track?'ON':'OFF');draw()};const fingers=new Map();
 let queued=false;
 function refreshCamera(){
